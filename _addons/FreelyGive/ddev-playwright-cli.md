@@ -6,12 +6,12 @@ user: "FreelyGive"
 repo: "ddev-playwright-cli"
 repo_id: 1160089818
 default_branch: "main"
-tag_name: "0.5.0"
+tag_name: "0.5.2"
 ddev_version_constraint: ">= v1.24.3"
 dependencies: []
 type: "contrib"
 created_at: "2026-02-17"
-updated_at: "2026-09-01"
+updated_at: "2026-11-28"
 workflow_status: "disabled"
 stars: 0
 ---
@@ -52,16 +52,31 @@ Because it runs inside the container, it trusts DDEV's mkcert CA, so you can ope
 
 On each `ddev start`, the add-on:
 
-- adds `@playwright/cli` to your project's `package.json` (if not already declared) and installs it;
-- installs the Chromium browser into DDEV's shared browser cache (`/mnt/ddev-global-cache/playwright-browsers`);
+- adds `@playwright/cli` to your project's `package.json` (if not already declared) and installs it. That is the root `package.json` unless you [set another directory](#keeping-the-npm-project-out-of-the-project-root);
+- installs the Chromium browser into `/mnt/ddev-global-cache/playwright-browsers` (DDEV's shared global cache, or on DDEV v1.25.6+ a link to the persistent per-project cache, see below);
 - installs the Playwright CLI Claude skills into `.claude/skills/`;
 - adds DDEV's mkcert CA to the browser's trust store so it can open `https://*.ddev.site` URLs.
 
 Commit the resulting changes — the `.ddev/` directory, the `package.json`/lockfile updates, and `.claude/skills/` — to version control.
 
+## Keeping the npm project out of the project root
+
+By default the add-on uses the `package.json` in the project root, and creates one if there is none. To keep it elsewhere, for example next to an existing Playwright test suite in `tests/playwright`, point `PLAYWRIGHT_CLI_DIR` at that directory and restart:
+
+```sh
+ddev dotenv set .ddev/.env.web --playwright-cli-dir=/var/www/html/tests/playwright
+ddev restart
+```
+
+The directory must already exist. The add-on adds `@playwright/cli` to its `package.json` (creating one if needed), installs from its lockfile, and puts its `playwright-cli` on `PATH`. The Claude skills still go in the project root's `.claude/skills/`. Commit `.ddev/.env.web` with the rest of `.ddev/`.
+
+If the directory already has `@playwright/test`, see the next section to keep the two on one browser revision.
+
 ## Sharing a browser version with other tools (Storybook/Vitest)
 
 The add-on sets `PLAYWRIGHT_BROWSERS_PATH=/mnt/ddev-global-cache/playwright-browsers`, DDEV's persistent global cache, so every Playwright-based tool in the project downloads and reuses browsers from one shared location instead of each fetching its own.
+
+From DDEV v1.25.6 the `ddev-global-cache` volume is no longer mounted in the web container, so that path would be lost on every restart and the browser downloaded again. On those versions the add-on's post-start hook makes `/mnt/ddev-global-cache/playwright-browsers` a symlink to `/mnt/ddev-project-cache/playwright-browsers`, the persistent per-project cache. `PLAYWRIGHT_BROWSERS_PATH` is unchanged, so other tools keep working, but the cache is then per project rather than shared across projects.
 
 Sharing only works if the tools agree on a browser **revision**, which is tied to the `playwright-core` version. Two tools reuse the same browser only when they resolve to the same `playwright-core`. To guarantee that, pin a single `playwright-core` across `@playwright/cli` and your test tooling — for example with npm `overrides` (or `resolutions` for pnpm/yarn) in `package.json`:
 
