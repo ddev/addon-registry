@@ -13,7 +13,7 @@ type: "contrib"
 created_at: "2026-06-28"
 updated_at: "2026-11-26"
 workflow_status: "success"
-stars: 2
+stars: 4
 ---
 
 [![add-on registry](https://img.shields.io/badge/DDEV-Add--on_Registry-blue)](https://addons.ddev.com)
