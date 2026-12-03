@@ -6,13 +6,13 @@ user: "wernerkrauss"
 repo: "ddev-silverstripe-tools"
 repo_id: 1337120004
 default_branch: "main"
-tag_name: "v0.2.3"
+tag_name: "v0.2.4"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-08-17"
-updated_at: "2026-11-19"
-workflow_status: "disabled"
+updated_at: "2026-12-02"
+workflow_status: "failure"
 stars: 1
 ---
 

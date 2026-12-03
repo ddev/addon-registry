@@ -12,7 +12,7 @@ dependencies: ["mxr576/ddev-pi"]
 type: "contrib"
 created_at: "2026-11-13"
 updated_at: "2026-11-13"
-workflow_status: "disabled"
+workflow_status: "success"
 stars: 0
 ---
 
