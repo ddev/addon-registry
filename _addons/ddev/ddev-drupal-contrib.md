@@ -13,7 +13,7 @@ type: "official"
 created_at: "2023-04-29"
 updated_at: "2026-11-18"
 workflow_status: "success"
-stars: 144
+stars: 145
 ---
 
 [![add-on registry](https://img.shields.io/badge/DDEV-Add--on_Registry-blue)](https://addons.ddev.com)

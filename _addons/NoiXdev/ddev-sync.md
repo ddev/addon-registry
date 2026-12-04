@@ -11,8 +11,8 @@ ddev_version_constraint: ">= v1.25.0"
 dependencies: []
 type: "contrib"
 created_at: "2026-09-30"
-updated_at: "2026-11-24"
-workflow_status: "disabled"
+updated_at: "2026-12-03"
+workflow_status: "success"
 stars: 0
 ---
 
