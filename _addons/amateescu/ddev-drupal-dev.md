@@ -6,12 +6,12 @@ user: "amateescu"
 repo: "ddev-drupal-dev"
 repo_id: 1183388555
 default_branch: "main"
-tag_name: "1.3.2"
+tag_name: "1.4.0"
 ddev_version_constraint: ">= v1.25.5"
 dependencies: []
 type: "contrib"
 created_at: "2026-03-16"
-updated_at: "2026-11-13"
+updated_at: "2026-12-04"
 workflow_status: "success"
 stars: 12
 ---
@@ -69,6 +69,17 @@ The module is a preserved git checkout. Composer detects the `.git` directory an
 You can work on multiple modules this way; each gets its own git checkout that you can commit and push to independently.
 
 The overlay includes [composer-drupal-lenient](https://github.com/mglaman/composer-drupal-lenient), so contrib modules that don't yet declare compatibility with your core version (e.g. working on `main`/12.x-dev with a module that only supports `^11`) will still install.
+
+### Commit identity
+
+To commit to drupal.org projects with a different name or email from your global git config, such as your drupal.org no-reply address, export these in your `~/.bashrc` or `~/.zshrc`:
+
+```bash
+export DRUPAL_DEV_GIT_NAME="Jane Doe"
+export DRUPAL_DEV_GIT_EMAIL="12345-jane@users.noreply.drupalcode.org"
+```
+
+`ddev add-module` sets them as `user.name` and `user.email` in the config of each new clone. You can set just one of them; git uses the global value for the other. Checkouts that already exist, including core, keep their config. Set the identity there with `git config user.email <email>`.
 
 ### Switching branches
 
@@ -144,6 +155,8 @@ ddev mr token 136       # a contrib module's merge request
 ddev mr https://git.drupalcode.org/project/drupal/-/merge_requests/16853
 ddev mr https://www.drupal.org/project/drupal/issues/3563677    # or the issue page
 ```
+
+A module that isn't cloned yet is added with `ddev add-module` first, on the branch the merge request targets. If the module's directory exists but isn't a git checkout, the command stops. Remove the module with `ddev remove-module` first.
 
 For core it ends in `ddev composer update`, which is what clears the "package is in the lock file as 11.x-dev but that does not satisfy your constraint 12.x-dev" failure you get from `ddev composer install` after switching between major branches by hand. For a contrib module the constraint follows the branch the merge request targets.
 
