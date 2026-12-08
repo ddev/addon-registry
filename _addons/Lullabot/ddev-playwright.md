@@ -6,12 +6,12 @@ user: "Lullabot"
 repo: "ddev-playwright"
 repo_id: 635031324
 default_branch: "main"
-tag_name: "v0.6.1"
+tag_name: "v0.6.2"
 ddev_version_constraint: ""
 dependencies: []
 type: "contrib"
 created_at: "2023-05-01"
-updated_at: "2026-12-05"
+updated_at: "2026-12-07"
 workflow_status: "failure"
 stars: 42
 ---
