@@ -13,7 +13,7 @@ type: "contrib"
 created_at: "2026-03-14"
 updated_at: "2026-11-25"
 workflow_status: "success"
-stars: 4
+stars: 5
 ---
 
 ![Adeliom](https://raw.githubusercontent.com/agence-adeliom/ddev-php-debugger/main/./adeliom.jpg)

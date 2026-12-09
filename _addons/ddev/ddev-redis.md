@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-redis"
 repo_id: 452397673
 default_branch: "main"
-tag_name: "v3.0.0"
+tag_name: "v3.1.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2022-01-26"
-updated_at: "2026-10-08"
+updated_at: "2026-12-08"
 workflow_status: "success"
 stars: 38
 ---
@@ -53,6 +53,15 @@ After installation, make sure to commit the `.ddev` directory to version control
 | `ddev logs -s redis` | Check Redis logs |
 
 Redis is available inside Docker containers with `redis:6379`.
+
+`ddev redis-cli` passes arguments to `redis-cli` exactly as you type them, so quote values with spaces and globs the way your shell needs:
+
+```bash
+ddev redis-cli SET mykey "a value with spaces"
+ddev redis-cli KEYS '*'
+```
+
+Don't wrap the whole command in one string: `ddev redis-cli "SET mykey value"` sends `SET mykey value` to Redis as a single command name.
 
 ## What makes the optimized config different?
 

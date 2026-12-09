@@ -6,14 +6,14 @@ user: "hanoii"
 repo: "ddev-sshd"
 repo_id: 673792487
 default_branch: "main"
-tag_name: "v1.1.0"
+tag_name: "v1.2.0"
 ddev_version_constraint: ""
 dependencies: []
 type: "contrib"
 created_at: "2023-08-02"
-updated_at: "2026-05-11"
+updated_at: "2026-12-08"
 workflow_status: "success"
-stars: 5
+stars: 6
 ---
 
 [![tests](https://github.com/hanoii/ddev-sshd/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/hanoii/ddev-sshd/actions/workflows/tests.yml)
@@ -25,26 +25,38 @@ stars: 5
 
 - [What is ddev-sshd?](#what-is-ddev-sshd)
 - [Usage](#usage)
+- [Known issues](#known-issues)
 - [Install the dev version](#install-the-dev-version)
 
 <!-- tocstop -->
 
 ## What is ddev-sshd?
 
-This adds an ssh server to the container. If `ddev auth ssh` has previously been
-run, it will export your local keys as authorized keys so you can ssh into the
-container.
+This adds an ssh server to the web container. If `ddev auth ssh` has previously
+been run, it will export your local keys as authorized keys so you can ssh into
+the container.
+
+If you run `ddev auth ssh` after the project has started, run `ddev sshd:keys`
+to add the keys.
 
 The exposed host port will change on each restart, you can look for it on
 `ddev describe`.
 
 ## Usage
 
-This addon comes with a `ddev sshd:config` command that modify your local ssh
-configuration so that you can `ssh DDEV_PROJECT` making easier to work with ssh.
+This add-on comes with a `ddev sshd:config` command that modifies your local ssh
+configuration so that you can `ssh <project>.ddev.site` (the project's first
+hostname). An ssh session starts in the project root, with the web container's
+environment variables, much like `ddev ssh`.
 
-You can test this command and if you are happy with what it does you can add it
-to a post-start hook on your `config.yaml`:
+It writes the project's settings to `~/.ssh/config.ddev.d/<project>`, and adds
+`Include "config.ddev.d/*"` at the top of your `~/.ssh/config` if it is not
+there yet. If you remove `#ddev-generated` from the project's file, it is not
+overwritten anymore.
+
+As the port changes on each restart, the command has to run again after each
+start. You can test it, and if you are happy with what it does, add it to a
+post-start hook on your `config.yaml`:
 
 ```yaml
 hooks:
@@ -52,11 +64,18 @@ hooks:
     - exec-host: ddev sshd:config
 ```
 
-If you are curious on what the command will add, try
+If you are curious about what the command will add, try
 
 ```sh
 ddev sshd:config --dry-run
 ```
+
+## Known issues
+
+`ddev start` on a project that is already running warns
+`Unable to start web_extra_daemons`
+([ddev/ddev#9233](https://github.com/ddev/ddev/issues/9233)). The add-on starts
+the ssh server itself in a post-start hook, so the warning can be ignored.
 
 ## Install the dev version
 

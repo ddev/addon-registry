@@ -6,12 +6,12 @@ user: "trebormc"
 repo: "ddev-opencode"
 repo_id: 1191702047
 default_branch: "main"
-tag_name: "v1.0.60"
+tag_name: "v1.0.61"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: ["trebormc/ddev-ai-ssh", "trebormc/ddev-playwright-mcp", "trebormc/ddev-beads", "trebormc/ddev-agents-sync"]
 type: "contrib"
 created_at: "2026-03-25"
-updated_at: "2026-11-18"
+updated_at: "2026-12-08"
 workflow_status: "disabled"
 stars: 0
 ---
