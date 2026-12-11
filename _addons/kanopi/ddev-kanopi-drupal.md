@@ -6,14 +6,14 @@ user: "kanopi"
 repo: "ddev-kanopi-drupal"
 repo_id: 1034499133
 default_branch: "main"
-tag_name: "1.5.3"
+tag_name: "1.6.0"
 ddev_version_constraint: ">= v1.22.0"
 dependencies: []
 type: "contrib"
 created_at: "2025-08-08"
-updated_at: "2026-11-30"
+updated_at: "2026-12-10"
 workflow_status: "unknown"
-stars: 4
+stars: 5
 ---
 
 # DDEV Kanopi Drupal Add-on
@@ -98,22 +98,26 @@ ddev add-on remove kanopi-drupal
 
 ## 🔑 SSH Key Configuration
 
-The refresh scripts use the `HOSTING_KEY` variable to select a specific SSH key from the agent. Set it in `.ddev/config.local.yaml`:
+`REMOTE_SSH_KEY` is optional. If it is not set, the refresh scripts connect with whatever keys your SSH agent forwards (`ddev auth ssh`). Set it only when the host needs one specific key, in `.ddev/config.local.yaml`:
 
 ```yaml
 web_environment:
-  - HOSTING_KEY=id_ed25519
+  - REMOTE_SSH_KEY=id_ed25519
 ```
 
-The value should match the **comment** on your SSH key (the scripts use `ssh-add -L | grep "$HOSTING_KEY"` to find it). By default it looks for `id_rsa`.
-
-If your key doesn't have a comment or uses a different one, you can set or update it:
+Then load your keys with:
 
 ```bash
-ssh-keygen -c -C "id_ed25519" -f ~/.ssh/id_ed25519
+ddev project-auth
 ```
 
-Verify the comment is set correctly:
+When `REMOTE_SSH_KEY` is set, `ddev project-auth` looks for the key on your machine. A bare name like `id_ed25519` is looked up in `~/.ssh/`; you can also give a full or `~/` path. If the file is found, it is copied into the web container and the refresh scripts use only that key (`-i <key> -o IdentitiesOnly=yes`). If no file is found, it forwards your agent with `ddev auth ssh`, and the refresh scripts use the agent key whose **comment** contains `REMOTE_SSH_KEY`.
+
+The older `HOSTING_KEY` name is still read when `REMOTE_SSH_KEY` is not set.
+
+`ddev project-init` runs `ddev project-auth` for you. Re-run it after `ddev restart`, since the copied key does not survive a container rebuild.
+
+To check a key's comment:
 
 ```bash
 ssh-add -L | grep id_ed25519

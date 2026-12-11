@@ -12,7 +12,7 @@ dependencies: []
 type: "contrib"
 created_at: "2023-08-01"
 updated_at: "2026-10-30"
-workflow_status: "success"
+workflow_status: "disabled"
 stars: 2
 ---
 

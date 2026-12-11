@@ -6,12 +6,12 @@ user: "NoiXdev"
 repo: "ddev-sync"
 repo_id: 1397686712
 default_branch: "main"
-tag_name: "v0.1.0-rc.8"
+tag_name: "v0.1.0-rc.9"
 ddev_version_constraint: ">= v1.25.0"
 dependencies: []
 type: "contrib"
 created_at: "2026-09-30"
-updated_at: "2026-12-03"
+updated_at: "2026-12-10"
 workflow_status: "success"
 stars: 0
 ---
@@ -36,7 +36,7 @@ afterwards, all with one command.
 
 ```bash
 cd /your/project
-ddev add-on get NoiXdev/ddev-sync --version v0.1.0-rc.8
+ddev add-on get NoiXdev/ddev-sync --version v0.1.0-rc.9
 ddev auth ssh && ddev restart
 ddev sync init
 ```

@@ -6,12 +6,12 @@ user: "vlaaibaar"
 repo: "ddev-addon"
 repo_id: 1462461683
 default_branch: "main"
-tag_name: "v1.2.2"
+tag_name: "v1.2.3"
 ddev_version_constraint: ">= v1.24.0"
 dependencies: []
 type: "contrib"
 created_at: "2026-11-18"
-updated_at: "2026-11-26"
+updated_at: "2026-12-10"
 workflow_status: "unknown"
 stars: 0
 ---
@@ -59,7 +59,7 @@ Add `-y` to skip the confirmation prompt.
 | `REMOTE_PHP` | Optional. PHP binary on the server, default `php<version>` from `php_version` in `.ddev/config.yaml` (e.g. `php8.3`), falling back to `php` if that doesn't exist |
 
 How it works:
-- The database is exported and restored with Craft's `craft db/backup` / `db/restore` on the server, so no database passwords are needed locally. After a push, `craft up` runs.
+- The database is exported and restored with Craft's `craft db/backup` / `db/restore` on the server, so no database passwords are needed locally. After a push, `craft up` runs. MySQL 8 collations (`utf8mb4_0900_*`) in the local schema are rewritten to `utf8mb4_unicode_ci` on push, so the dump also restores on MariaDB or MySQL 5.7.
 - Commands on the server run with `umask 002`, and pushed uploads get fixed modes (directories `775`, files `664`), so they stay readable for the web server and writable for the site, whoever owns them.
 - Pulling uploads mirrors the server (local-only files are removed), except a `.gitignore` or `.gitkeep` at the top of the local upload dir, which is kept. Pushing uploads never deletes files on the server.
 - Local uploads go to the project's `upload_dirs` (set in `.ddev/config.yaml`).
