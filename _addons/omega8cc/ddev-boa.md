@@ -13,7 +13,7 @@ type: "contrib"
 created_at: "2026-07-13"
 updated_at: "2026-10-02"
 workflow_status: "disabled"
-stars: 0
+stars: 1
 ---
 
 # ddev-boa

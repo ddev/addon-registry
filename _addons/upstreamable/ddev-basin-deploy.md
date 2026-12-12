@@ -11,7 +11,7 @@ ddev_version_constraint: ">= v1.25.1"
 dependencies: ["upstreamable/ddev-basin"]
 type: "contrib"
 created_at: "2026-03-11"
-updated_at: "2026-05-07"
+updated_at: "2026-12-11"
 workflow_status: "disabled"
 stars: 0
 ---

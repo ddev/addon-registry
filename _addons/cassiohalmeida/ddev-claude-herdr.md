@@ -12,8 +12,8 @@ dependencies: ["FreelyGive/ddev-claude-code"]
 type: "contrib"
 created_at: "2026-12-07"
 updated_at: "2026-12-07"
-workflow_status: "disabled"
-stars: 0
+workflow_status: "success"
+stars: 1
 ---
 
 [![tests](https://github.com/cassiohalmeida/ddev-claude-herdr/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/cassiohalmeida/ddev-claude-herdr/actions/workflows/tests.yml?query=branch%3Amain)
