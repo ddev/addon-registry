@@ -11,8 +11,8 @@ ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2022-01-12"
-updated_at: "2026-10-08"
-workflow_status: "success"
+updated_at: "2026-12-12"
+workflow_status: "failure"
 stars: 13
 ---
 
@@ -37,6 +37,8 @@ The current addon runs in "classic standalone" mode. It is probably simpler at f
 This add-on integrates Solr for Drupal 9+ into your [DDEV](https://ddev.com/) project. It follows the [Setting up Solr (single core) - the classic way](https://git.drupalcode.org/project/search_api_solr/-/blob/4.x/README.md#setting-up-solr-single-core-the-classic-way) recipe.
 
 ## Installation on Drupal 9+
+
+The stable [Search API Solr releases](https://www.drupal.org/project/search_api_solr#releases) currently support Drupal through version 11. For Drupal 12 testing, use the [4.4.x development snapshot](https://www.drupal.org/project/search_api_solr/releases/4.4.x-dev).
 
 1. ```bash
    ddev add-on get ddev/ddev-drupal-solr
@@ -120,6 +122,8 @@ This add-on integrates Solr for Drupal 9+ into your [DDEV](https://ddev.com/) pr
 If you get a message about Solr having outdated config files, you need to update the included Solr config files.
 
 ### Drupal 9+:
+
+Search API Solr 4.4 requires schema version 4.3.0 or later. Replace the bundled 4.2.6 configset with one generated for your site.
 
 1. Click "Get config.zip" on the server page
 2. Unzip the files, and put the config files into `.ddev/solr/conf/`
