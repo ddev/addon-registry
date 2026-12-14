@@ -12,7 +12,7 @@ dependencies: []
 type: "official"
 created_at: "2022-01-12"
 updated_at: "2026-12-12"
-workflow_status: "failure"
+workflow_status: "success"
 stars: 13
 ---
 

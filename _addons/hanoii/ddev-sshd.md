@@ -13,7 +13,7 @@ type: "contrib"
 created_at: "2023-08-02"
 updated_at: "2026-12-08"
 workflow_status: "success"
-stars: 6
+stars: 7
 ---
 
 [![tests](https://github.com/hanoii/ddev-sshd/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/hanoii/ddev-sshd/actions/workflows/tests.yml)

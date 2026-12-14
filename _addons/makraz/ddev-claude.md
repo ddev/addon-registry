@@ -13,7 +13,7 @@ type: "contrib"
 created_at: "2026-05-06"
 updated_at: "2026-11-25"
 workflow_status: "success"
-stars: 5
+stars: 6
 ---
 
 # DDEV Claude
