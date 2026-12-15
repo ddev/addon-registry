@@ -12,8 +12,8 @@ dependencies: []
 type: "contrib"
 created_at: "2023-09-14"
 updated_at: "2024-11-21"
-workflow_status: "success"
-stars: 9
+workflow_status: "disabled"
+stars: 8
 ---
 
 <div align="center">

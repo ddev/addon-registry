@@ -6,13 +6,13 @@ user: "hanoii"
 repo: "ddev-sshd"
 repo_id: 673792487
 default_branch: "main"
-tag_name: "v1.2.0"
+tag_name: "v1.3.0"
 ddev_version_constraint: ""
 dependencies: []
 type: "contrib"
 created_at: "2023-08-02"
-updated_at: "2026-12-08"
-workflow_status: "success"
+updated_at: "2026-12-14"
+workflow_status: "disabled"
 stars: 7
 ---
 
@@ -24,6 +24,7 @@ stars: 7
 <!-- toc -->
 
 - [What is ddev-sshd?](#what-is-ddev-sshd)
+- [Installation](#installation)
 - [Usage](#usage)
 - [Known issues](#known-issues)
 - [Install the dev version](#install-the-dev-version)
@@ -42,6 +43,13 @@ to add the keys.
 The exposed host port will change on each restart, you can look for it on
 `ddev describe`.
 
+## Installation
+
+```sh
+ddev add-on get hanoii/ddev-sshd
+ddev restart
+```
+
 ## Usage
 
 This add-on comes with a `ddev sshd:config` command that modifies your local ssh
@@ -55,8 +63,8 @@ there yet. If you remove `#ddev-generated` from the project's file, it is not
 overwritten anymore.
 
 As the port changes on each restart, the command has to run again after each
-start. You can test it, and if you are happy with what it does, add it to a
-post-start hook on your `config.yaml`:
+start. You can test it, and if you are happy with what it does, you can add it
+to a post-start hook in your project's `.ddev/config.yaml`:
 
 ```yaml
 hooks:

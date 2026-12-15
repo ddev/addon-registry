@@ -12,8 +12,8 @@ dependencies: []
 type: "contrib"
 created_at: "2026-05-27"
 updated_at: "2026-12-12"
-workflow_status: "success"
-stars: 6
+workflow_status: "disabled"
+stars: 7
 ---
 
 [![add-on registry](https://img.shields.io/badge/DDEV-Add--on_Registry-blue)](https://addons.ddev.com)

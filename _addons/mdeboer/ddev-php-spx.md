@@ -6,12 +6,12 @@ user: "mdeboer"
 repo: "ddev-php-spx"
 repo_id: 1199485951
 default_branch: "main"
-tag_name: "v1.0.0"
-ddev_version_constraint: ">= v1.24.3"
+tag_name: "v1.0.1"
+ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-04-02"
-updated_at: "2026-04-02"
+updated_at: "2026-12-14"
 workflow_status: "disabled"
 stars: 1
 ---
@@ -38,6 +38,14 @@ ddev restart
 
 After installation, make sure to commit the `.ddev` directory to version control.
 
+### FrankenPHP
+
+The add-on also works with [ddev-frankenphp](https://github.com/ddev/ddev-frankenphp). SPX then comes from its thread-safe PHP packages (`php-zts-spx`) instead of being compiled.
+
+## Configuration
+
+SPX settings live in `.ddev/php/spx-settings.ini`. Remove the `#ddev-generated` line before changing it, so a later `ddev add-on get` doesn't overwrite your changes.
+
 ## Usage
 
 | Command           | Description                               |
@@ -45,6 +53,11 @@ After installation, make sure to commit the `.ddev` directory to version control
 | `ddev spx status` | See whether SPX extension has been loaded |
 | `ddev spx on`     | Enable SPX extension                      |
 | `ddev spx off`    | Disable SPX extension                     |
+
+### Web UI
+
+After `ddev spx on`, open the SPX control panel at `https://<project>.ddev.site/?SPX_KEY=dev&SPX_UI_URI=/`. The
+request must be routed to a PHP script, e.g. through `index.php` as directory index or URL rewriting.
 
 For information about the usage of SPX itself, please refer to the official documentation
 at https://github.com/NoiseByNorthwest/php-spx.

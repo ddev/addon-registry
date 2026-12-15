@@ -12,7 +12,7 @@ dependencies: ["Lullabot/ddev-gitleaks"]
 type: "contrib"
 created_at: "2026-01-11"
 updated_at: "2026-11-14"
-workflow_status: "success"
+workflow_status: "disabled"
 stars: 18
 ---
 
