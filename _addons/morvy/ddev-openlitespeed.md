@@ -6,13 +6,13 @@ user: "morvy"
 repo: "ddev-openlitespeed"
 repo_id: 1320285445
 default_branch: "master"
-tag_name: "v1.1.0"
+tag_name: "v1.1.1"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-08-02"
-updated_at: "2026-10-16"
-workflow_status: "disabled"
+updated_at: "2026-12-15"
+workflow_status: "failure"
 stars: 0
 ---
 

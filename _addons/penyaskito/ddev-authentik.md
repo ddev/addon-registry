@@ -6,13 +6,13 @@ user: "penyaskito"
 repo: "ddev-authentik"
 repo_id: 826853007
 default_branch: "main"
-tag_name: "v0.2.0"
+tag_name: "v0.3.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2024-07-10"
-updated_at: "2026-09-22"
-workflow_status: "disabled"
+updated_at: "2026-12-15"
+workflow_status: "success"
 stars: 6
 ---
 
@@ -59,7 +59,7 @@ Authentik is served at `https://<project>.ddev.site:9443` (or
 To change the Authentik version:
 
 ```bash
-ddev dotenv set .ddev/.env.authentik --authentik-tag=2026.5.7
+ddev dotenv set .ddev/.env.authentik --authentik-tag=2026.8.7
 ddev restart
 ```
 
@@ -69,8 +69,13 @@ All customization options (use with caution):
 
 | Variable | Flag | Default |
 | -------- | ---- | ------- |
-| `AUTHENTIK_TAG` | `--authentik-tag` | `2026.8.3` |
+| `AUTHENTIK_TAG` | `--authentik-tag` | `2026.11.0` |
 | `AUTHENTIK_POSTGRES_TAG` | `--authentik-postgres-tag` | `16-alpine` |
+
+> [!NOTE]
+> Use PostgreSQL 14 to 17. From version 18 on, the official image stores its data
+> in a different directory and refuses to start with the volume path this add-on
+> uses.
 
 ## Upgrading from Authentik 2024.x
 
