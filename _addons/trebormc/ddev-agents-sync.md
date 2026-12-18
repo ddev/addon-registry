@@ -6,13 +6,13 @@ user: "trebormc"
 repo: "ddev-agents-sync"
 repo_id: 1191720964
 default_branch: "main"
-tag_name: "v1.0.61"
+tag_name: "v1.0.62"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-03-25"
-updated_at: "2026-11-11"
-workflow_status: "success"
+updated_at: "2026-12-17"
+workflow_status: "disabled"
 stars: 0
 ---
 
@@ -189,6 +189,15 @@ CC_MODEL_NORMAL=sonnet
 CC_MODEL_CHEAP=haiku
 CC_MODEL_APPLIER=haiku
 CC_MODEL_VISION=sonnet
+
+# Codex models (OpenAI model ids; used only with ddev-codex)
+CX_MODEL_MAIN=gpt-6.2-sol
+CX_MODEL_GENIUS=gpt-6.3-astra
+CX_MODEL_SMART=gpt-6.3-astra
+CX_MODEL_NORMAL=gpt-6.2-sol
+CX_MODEL_CHEAP=gpt-6-luna
+CX_MODEL_APPLIER=gpt-6-luna
+CX_MODEL_VISION=gpt-6.1-terra
 ```
 
 During sync, `envsubst` replaces the tokens with the appropriate values for each tool. Changes take effect after `ddev agents-update && ddev restart`.
@@ -302,6 +311,70 @@ The flags are enforced in **both tools**, not just documented in prompts:
 The **git-workflow** rule shipped to each tool is generated from that tool's
 resolved flags, so the prompt text always matches what is technically allowed.
 
+## Codex
+
+When [ddev-codex](https://github.com/trebormc/ddev-codex) is installed, each sync also
+fills `/agents-codex`. Codex declares things differently from the other two tools, so
+the sync translates them:
+
+| Agents repo | Codex gets | Why |
+|---|---|---|
+| `CLAUDE.md` + every `.claude/rules/*.md` | One `AGENTS.md` (orchestrator, then the rules with their frontmatter removed) | Codex has no folder for prose rules; its own `rules/` are command-policy files |
+| `.claude/agents/<name>.md` | `agents/<name>.toml` with `name`, `description`, `model` (`CX_MODEL_*`), `developer_instructions` (the body) | Codex agent roles are TOML and reject unknown keys, so `tools`, `allowed_tools`, `mode` and `permission` are dropped. Sandbox and approvals come from the parent session |
+| `.claude/skills/` | Copied as is | Same `SKILL.md` format. Codex ignores `allowed-tools` and requires `name` (max 64 characters) and `description` (max 1024) |
+| `GIT_ALLOW_*` with `codex` | `hooks.generated.json`: a PreToolUse hook on `Bash` | Codex blocks only on exit code 2 with the reason on stderr, so its hook differs from Claude Code's |
+| `CX_MODEL_MAIN` | `config.generated.toml` with `model = "..."` | Default model of the Codex session |
+
+The ddev-codex entrypoint places these in Codex's system layer (`/etc/codex`), so the
+user's own `~/.codex/config.toml` and the project's `.codex/` still override them.
+
+## Cross-Harness Delegation
+
+The same `.env.agents` cascade sets which harness serves three roles of the
+`ai-delegate` command. The main conversation uses that command to hand one task to
+another harness, or to a fresh session of its own, and gets back only a short report.
+
+```bash
+# .ddev/.env.agents (this project) or ~/.ddev/agents-sync/.env.agents (all projects)
+AI_DELEGATE_HARNESS=opencode   # routine work: explore and summarise, apply a written plan
+AI_DELEGATE_TIER=NORMAL
+AI_REVIEW_HARNESS=claude       # independent read-only review, empty context
+AI_REVIEW_TIER=GENIUS
+AI_VISUAL_HARNESS=claude       # second opinion on screenshots (tier must accept images)
+AI_VISUAL_TIER=VISION
+```
+
+Harness values are `self` (the default: no cross-harness delegation), `opencode`,
+`claude` and `codex`. An unknown value falls back to `self` with a warning in the sync log. Each
+tier resolves through the target harness's `OC_MODEL_*`, `CC_MODEL_*` or `CX_MODEL_*` table.
+
+On every sync this add-on writes `/agents-data/delegation.env` and
+`/agents-data/bin/ai-delegate` into every data volume. The ddev-claude-code,
+ddev-opencode and ddev-codex containers put the command on their `PATH`, and each
+reaches the others over the project's SSH key. The target add-on must be installed for its harness to be
+reachable.
+
+```bash
+ai-delegate --role delegate|review|visual --brief brief.md [--tier T] [--timeout S] [--max-lines N]
+```
+
+- It prints a header line with the harness, model, exit code and log path, then the
+  `## REPORT` block (STATUS, SUMMARY, FILES, EVIDENCE, QUESTIONS).
+- The full transcript stays in `/tmp/ai-delegate/`.
+- The `review` and `visual` roles are read-only: Claude Code loses its edit tools, and
+  OpenCode gets the instruction.
+- A delegated session cannot delegate again.
+- Exit codes:
+
+  | Code | Meaning |
+  |---|---|
+  | 0 | ok |
+  | 1 | failed or timed out |
+  | 2 | usage error |
+  | 3 | role set to `self` |
+  | 4 | nested delegation |
+  | 5 | target unreachable |
+
 ## Commands
 
 ### `ddev agents-update`
@@ -328,12 +401,13 @@ This add-on is part of [DDEV AI Workspace](https://github.com/trebormc/ddev-ai-w
 | [ddev-ai-workspace](https://github.com/trebormc/ddev-ai-workspace) | Meta add-on that installs the full AI development stack with one command. | Workspace |
 | [ddev-opencode](https://github.com/trebormc/ddev-opencode) | [OpenCode](https://opencode.ai) AI CLI container for interactive development. | Auto-installs this add-on |
 | [ddev-claude-code](https://github.com/trebormc/ddev-claude-code) | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI container for interactive development. | Auto-installs this add-on |
+| [ddev-codex](https://github.com/trebormc/ddev-codex) | [Codex CLI](https://github.com/openai/codex) container for interactive development. | Auto-installs this add-on |
 | [ddev-ralph](https://github.com/trebormc/ddev-ralph) | Autonomous AI task orchestrator. Delegates work to OpenCode or Claude Code. | Does not require this add-on |
 | [ddev-ai-arena](https://github.com/trebormc/ddev-ai-arena) | Host package (skill + scripts, not a DDEV add-on) that runs N AI candidates in isolated worktree environments, gates them mechanically and judges them blind. | Applies per-candidate model overrides through this add-on's `.env.agents` cascade |
 | [ddev-beads](https://github.com/trebormc/ddev-beads) | [Beads](https://github.com/steveyegge/beads) git-backed task tracker shared by all AI containers. | Sibling dependency |
 | [ddev-ai-ssh](https://github.com/trebormc/ddev-ai-ssh) | SSH access to the web container for AI agents. | Sibling dependency |
 | [ddev-playwright-mcp](https://github.com/trebormc/ddev-playwright-mcp) | Headless Playwright browser for browser automation and visual testing. | Sibling dependency |
-| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 15 rules, 38 skills for Drupal development. Default repo synced by this add-on. | Content synced by this add-on |
+| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 16 rules, 38 skills for Drupal development. Default repo synced by this add-on. | Content synced by this add-on |
 
 ## Disclaimer
 

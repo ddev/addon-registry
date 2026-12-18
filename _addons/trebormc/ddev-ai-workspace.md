@@ -6,14 +6,14 @@ user: "trebormc"
 repo: "ddev-ai-workspace"
 repo_id: 1191725908
 default_branch: "main"
-tag_name: "v1.0.61"
+tag_name: "v1.0.62"
 ddev_version_constraint: ">= v1.24.10"
-dependencies: ["trebormc/ddev-ai-ssh", "trebormc/ddev-playwright-mcp", "trebormc/ddev-beads", "trebormc/ddev-agents-sync", "trebormc/ddev-opencode", "trebormc/ddev-claude-code", "trebormc/ddev-ralph"]
+dependencies: ["trebormc/ddev-ai-ssh", "trebormc/ddev-playwright-mcp", "trebormc/ddev-beads", "trebormc/ddev-agents-sync"]
 type: "contrib"
 created_at: "2026-03-25"
-updated_at: "2026-11-07"
-workflow_status: "failure"
-stars: 30
+updated_at: "2026-12-17"
+workflow_status: "disabled"
+stars: 31
 ---
 
 [![add-on registry](https://img.shields.io/badge/DDEV-Add--on_Registry-blue)](https://addons.ddev.com)
@@ -22,7 +22,7 @@ stars: 30
 
 # DDEV AI Workspace -- AI-Assisted Drupal Development
 
-One command installs a complete AI development stack inside your existing DDEV project: OpenCode and Claude Code in their own containers, a headless browser, a task tracker, an autonomous task runner, and a pack of 11 Drupal agents, 15 rules and 38 skills that all of them share. A separate host package, ddev-ai-arena, adds parallel candidates in isolated copies of the project.
+One command installs a complete AI development stack inside your existing DDEV project: Claude Code, OpenCode and Codex in their own containers (all three, or the ones you pick), a headless browser, a task tracker, an autonomous task runner, and a pack of 11 Drupal agents, 16 rules and 38 skills that all of them share. A separate host package, ddev-ai-arena, adds parallel candidates in isolated copies of the project.
 
 > **Built for Drupal.** The agents understand Drupal 10/11 APIs, coding standards, caching, render arrays, testing and the module/theme ecosystem out of the box.
 >
@@ -32,7 +32,7 @@ One command installs a complete AI development stack inside your existing DDEV p
 
 | You want to... | Run | Provided by |
 |---|---|---|
-| Work interactively with an AI agent on your Drupal code | `ddev claude-code` or `ddev opencode` | [ddev-claude-code](https://github.com/trebormc/ddev-claude-code), [ddev-opencode](https://github.com/trebormc/ddev-opencode) |
+| Work interactively with an AI agent on your Drupal code | `ddev claude-code`, `ddev opencode` or `ddev codex` | [ddev-claude-code](https://github.com/trebormc/ddev-claude-code), [ddev-opencode](https://github.com/trebormc/ddev-opencode), [ddev-codex](https://github.com/trebormc/ddev-codex) |
 | Leave a list of tasks running unattended (overnight) | `ddev ralph --backend claude` | [ddev-ralph](https://github.com/trebormc/ddev-ralph) |
 | Have several agents attempt the same task in isolated copies and keep the best | `ai-arena ...` from your host AI harness, in a coordinator project above your environments | [ddev-ai-arena](https://github.com/trebormc/ddev-ai-arena) (host package) |
 | Track tasks across agents and sessions | `ddev bd ready` | [ddev-beads](https://github.com/trebormc/ddev-beads) |
@@ -44,7 +44,7 @@ Everything runs in containers on the DDEV network. AI containers never touch the
 ## Prerequisites
 
 - [DDEV](https://ddev.readthedocs.io/) >= v1.24.10
-- An Anthropic subscription or API key for Claude Code, or any provider OpenCode supports (Anthropic, OpenAI, OpenCode Zen, free models, a LiteLLM proxy)
+- An account for at least one tool: an Anthropic subscription or API key for Claude Code, any provider OpenCode supports (Anthropic, OpenAI, OpenCode Zen, free models, a LiteLLM proxy), or a ChatGPT plan or OpenAI API key for Codex
 
 ## Quick Start
 
@@ -55,6 +55,7 @@ ddev restart
 
 ddev claude-code   # or: ddev cc
 ddev opencode      # or: ddev oc
+ddev codex         # or: ddev cx
 ```
 
 Each tool guides you through authentication the first time. Credentials live in shared directories on your host, so every DDEV project reuses them:
@@ -63,6 +64,34 @@ Each tool guides you through authentication the first time. Credentials live in 
 |------|-----------------|----------|
 | Claude Code | `~/.ddev/claude-code/` | OAuth credentials, settings, MCP config |
 | OpenCode | `~/.ddev/opencode/` | API credentials (`auth.json`), config overrides (`config/`) |
+| Codex | `~/.ddev/codex/` | Login (`auth.json`), optional `config.toml` and `AGENTS.md` |
+
+### Choosing the AI tools
+
+By default the workspace installs all three AI tools. To install only some of them, list
+them in `AI_WORKSPACE_TOOLS` (comma-separated: `claude-code`, `opencode`, `codex`):
+
+```bash
+# Saved in .ddev/.env.ddev-ai-workspace, so later updates keep the same tools
+ddev dotenv set .ddev/.env.ddev-ai-workspace --ai-workspace-tools=opencode
+ddev add-on get trebormc/ddev-ai-workspace
+```
+
+A one-off `AI_WORKSPACE_TOOLS=codex,claude-code ddev add-on get trebormc/ddev-ai-workspace`
+does the same, and saves the value in that file when the file does not exist yet. Once
+the file exists it wins over the shell: edit the file to change your choice.
+
+| `AI_WORKSPACE_TOOLS` | Installs |
+|---|---|
+| unset (default) or `all` | Claude Code, OpenCode, Codex and Ralph |
+| `opencode` | OpenCode and Ralph |
+| `claude-code` | Claude Code and Ralph |
+| `codex` | Codex only (Ralph drives Claude Code or OpenCode, so it is left out) |
+| `codex,claude-code` | Codex, Claude Code and Ralph |
+
+The shared pieces (ai-ssh, playwright-mcp, beads, agents-sync) are always installed. A
+tool you leave out of the list later is not removed: the update prints the
+`ddev add-on remove` command for it.
 
 Then, when you need them:
 
@@ -81,14 +110,14 @@ HOST
 DDEV Network (one project)
  ├─ claude-code ─┬─ SSH ──▶ web (PHP, Drupal, drush, composer, phpunit, phpstan)
  ├─ opencode ────┤─ SSH ──▶ beads (bd task tracker, .beads/ in the project)
- │               └─ HTTP MCP ─▶ playwright-mcp (headless Chromium)
+ ├─ codex ───────┘─ HTTP MCP ─▶ playwright-mcp (headless Chromium)
  ├─ ralph ── SSH ─▶ claude-code or opencode (delegates every AI step)
- └─ agents-sync ─▶ named volumes read by claude-code and opencode
+ └─ agents-sync ─▶ named volumes read by claude-code, opencode and codex
 ```
 
 | Piece | Role | Used by |
 |-------|------|---------|
-| **Claude Code / OpenCode** | Interactive AI development (TUI), also the executors for Ralph and arena candidates | You, Ralph, ai-arena |
+| **Claude Code / OpenCode / Codex** | Interactive AI development (TUI). Claude Code and OpenCode are also the executors for Ralph and arena candidates | You, Ralph, ai-arena |
 | **Web** | PHP, Drupal, Drush, Composer, quality tools | AI containers over SSH |
 | **Beads** | Git-backed task tracking (`.beads/`) | Claude Code, OpenCode, Ralph |
 | **Playwright MCP** | Real browser for screenshots and UI verification | Claude Code, OpenCode |
@@ -105,19 +134,22 @@ DDEV Network (one project)
 
 **Arena.** From the AI harness on your host, opened in a small coordinator project that sits above your environments (a generic DDEV project with this workspace installed, no Drupal), ask for an arena. `ai-arena` creates one git worktree with its own DDEV project and database per candidate (each a copy of this workspace), runs each candidate detached in its own AI container (different harnesses and models if you like), verifies them mechanically (site bootstrap, PHPStan, PHPCS, PHPUnit), lets a project-manager session judge the diffs blind, and promotes the winner to a `feature/` branch. Questions bubble up to you only when a human must decide. It is a host package installed once with its own `install.sh`, not a DDEV add-on.
 
-## Why both OpenCode and Claude Code?
+## Why several AI tools?
 
 **Claude Code** works with an Anthropic subscription (Max plan) and gives access to the most capable models (Opus, Sonnet). The subscription cannot be used from other tools. Best for architecture decisions, large refactors and multi-file changes.
 
 **OpenCode** is open source and connects to many providers, including free models and OpenCode Zen. Great to keep costs low, to run local models, and as a second family of models for arena candidates and cross-tool second opinions.
 
-Having both in the same project means you pick per task, keep working if one provider is down, and avoid vendor lock-in. Install only one if you prefer (see below).
+**Codex** is OpenAI's coding agent and works with a ChatGPT plan or an OpenAI API key. It brings a third model family for second opinions and cross-harness delegation.
+
+Having several in the same project means you pick per task, keep working if one provider is down, and avoid vendor lock-in. Install only the ones you use (see "Choosing the AI tools" above).
 
 ## Individual installation
 
 ```bash
 ddev add-on get trebormc/ddev-opencode      # OpenCode (+ ai-ssh, beads, playwright-mcp, agents-sync)
 ddev add-on get trebormc/ddev-claude-code   # Claude Code (same dependencies)
+ddev add-on get trebormc/ddev-codex         # Codex (same dependencies)
 ddev add-on get trebormc/ddev-ralph         # Ralph (needs OpenCode or Claude Code first)
 ```
 
@@ -140,6 +172,7 @@ This workspace is 10 independent git repositories. Install them all with this me
 | Repository | Description | Auto-installs |
 |------------|-------------|---------------|
 | [ddev-claude-code](https://github.com/trebormc/ddev-claude-code) | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) in a dedicated container. Interactive TUI, OAuth or API key, shared credentials across projects. | ai-ssh, playwright-mcp, beads, agents-sync |
+| [ddev-codex](https://github.com/trebormc/ddev-codex) | [Codex CLI](https://github.com/openai/codex) in a dedicated container. Installed by default (see "Choosing the AI tools"). Interactive TUI, `codex exec`, ChatGPT login or API key, shared credentials across projects. | ai-ssh, playwright-mcp, beads, agents-sync |
 | [ddev-opencode](https://github.com/trebormc/ddev-opencode) | [OpenCode](https://opencode.ai) in a dedicated container. Interactive TUI, any provider, shared credentials across projects. | ai-ssh, playwright-mcp, beads, agents-sync |
 | [ddev-ralph](https://github.com/trebormc/ddev-ralph) | Autonomous task orchestrator. Plans Beads tasks from `requirements.md` and delegates each one to an AI container over SSH. | playwright-mcp, beads |
 | [ddev-ai-arena](https://github.com/trebormc/ddev-ai-arena) | Host package (a skill for your host AI harness plus scripts) that runs N AI candidates in isolated worktree environments, gates them mechanically and judges them blind. Runs from a coordinator project that has this workspace installed. | not a DDEV add-on |
@@ -148,16 +181,16 @@ This workspace is 10 independent git repositories. Install them all with this me
 
 | Repository | Description | Required by |
 |------------|-------------|-------------|
-| [ddev-ai-ssh](https://github.com/trebormc/ddev-ai-ssh) | sshd in the web container with per-project ed25519 keys, so agents run drush and composer without a Docker socket. | claude-code, opencode |
-| [ddev-playwright-mcp](https://github.com/trebormc/ddev-playwright-mcp) | Headless Chromium exposed as an MCP endpoint for navigation, screenshots and UI verification. | claude-code, opencode, ralph |
-| [ddev-beads](https://github.com/trebormc/ddev-beads) | [Beads](https://github.com/steveyegge/beads) (`bd`) git-backed task tracker in its own container, shared by every agent. | claude-code, opencode, ralph |
-| [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync) | Syncs one or more agent repos on every `ddev start`, resolves model tokens per tool, generates configs and the git-access policy. | claude-code, opencode |
+| [ddev-ai-ssh](https://github.com/trebormc/ddev-ai-ssh) | sshd in the web container with per-project ed25519 keys, so agents run drush and composer without a Docker socket. | claude-code, opencode, codex |
+| [ddev-playwright-mcp](https://github.com/trebormc/ddev-playwright-mcp) | Headless Chromium exposed as an MCP endpoint for navigation, screenshots and UI verification. | claude-code, opencode, codex, ralph |
+| [ddev-beads](https://github.com/trebormc/ddev-beads) | [Beads](https://github.com/steveyegge/beads) (`bd`) git-backed task tracker in its own container, shared by every agent. | claude-code, opencode, codex, ralph |
+| [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync) | Syncs one or more agent repos on every `ddev start`, resolves model tokens per tool, generates configs and the git-access policy. | claude-code, opencode, codex |
 
 ### Agents
 
 | Repository | Description |
 |------------|-------------|
-| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 15 rules and 38 skills for Drupal 10/11: backend, theming, tests, a seven-judge code review with implementation contracts, task playbooks, engineering principles, blast-radius analysis, project verification skills, technical writing and the arena protocol. Not a DDEV add-on: synced automatically by ddev-agents-sync. Add a private repo of your own after it to override or extend. |
+| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 16 rules and 38 skills for Drupal 10/11: backend, theming, tests, a seven-judge code review with implementation contracts, task playbooks, engineering principles, blast-radius analysis, project verification skills, technical writing and the arena protocol. Not a DDEV add-on: synced automatically by ddev-agents-sync. Add a private repo of your own after it to override or extend. |
 
 ## Uninstallation
 
@@ -170,7 +203,7 @@ The meta add-on only groups the others: remove them individually with `ddev add-
 
 ## Disclaimer
 
-This project is an independent initiative by [Robert Menetray](https://menetray.com), sponsored by [DruScan](https://druscan.com). It is **not affiliated with, endorsed by, or sponsored by** Anthropic (Claude Code), OpenCode, Beads, Playwright, Microsoft, or DDEV. These are third-party tools integrated here for convenience.
+This project is an independent initiative by [Robert Menetray](https://menetray.com), sponsored by [DruScan](https://druscan.com). It is **not affiliated with, endorsed by, or sponsored by** Anthropic (Claude Code), OpenAI (Codex), OpenCode, Beads, Playwright, Microsoft, or DDEV. These are third-party tools integrated here for convenience.
 
 AI-generated code may contain errors, security issues, or unintended behavior. **Always review AI-generated changes before deploying to production.** Unattended runs (Ralph, arena candidates) should be followed by a thorough human review. The author assumes no responsibility for damages caused by the use or misuse of these configurations or the code they produce.
 

@@ -6,13 +6,13 @@ user: "trebormc"
 repo: "ddev-opencode"
 repo_id: 1191702047
 default_branch: "main"
-tag_name: "v1.0.61"
+tag_name: "v1.0.62"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: ["trebormc/ddev-ai-ssh", "trebormc/ddev-playwright-mcp", "trebormc/ddev-beads", "trebormc/ddev-agents-sync"]
 type: "contrib"
 created_at: "2026-03-25"
-updated_at: "2026-12-08"
-workflow_status: "failure"
+updated_at: "2026-12-17"
+workflow_status: "disabled"
 stars: 0
 ---
 
@@ -148,6 +148,8 @@ The same cascade applies to `opencode-notifier.json`. All levels use the same me
 
 OpenCode communicates with the web container via SSH (`ssh web`), giving it full CLI access to drush, composer, phpunit, phpstan, and any other tool in the web container. SSH keys are auto-generated per project in `.ddev/.agent-ssh-keys/`. Playwright MCP is accessed over HTTP for browser automation and visual testing.
 
+When the other harnesses are installed too, this container also reaches them as `ssh claude-code` and `ssh codex`. The `ai-delegate` command (shipped by [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync), on the `PATH` here) uses that path to hand one task to the harness `.env.agents` names for routine work, independent review or visual review. See "Cross-Harness Delegation" in that add-on's README.
+
 ## Commands
 
 | Command | Description |
@@ -274,13 +276,14 @@ This add-on is part of [DDEV AI Workspace](https://github.com/trebormc/ddev-ai-w
 |------------|-------------|--------------|
 | [ddev-ai-workspace](https://github.com/trebormc/ddev-ai-workspace) | Meta add-on that installs the full AI development stack with one command. | Workspace |
 | [ddev-claude-code](https://github.com/trebormc/ddev-claude-code) | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI container for interactive development. | Alternative AI tool |
+| [ddev-codex](https://github.com/trebormc/ddev-codex) | [Codex CLI](https://github.com/openai/codex) container for interactive development. | Alternative AI tool |
 | [ddev-ralph](https://github.com/trebormc/ddev-ralph) | Autonomous AI task orchestrator. Delegates work to this container or Claude Code via SSH. | Uses this as backend |
 | [ddev-ai-arena](https://github.com/trebormc/ddev-ai-arena) | Host package (skill + scripts, not a DDEV add-on) that runs N AI candidates in isolated worktree environments, gates them mechanically and judges them blind. | Runs arena candidates and the project-manager session inside this container |
 | [ddev-playwright-mcp](https://github.com/trebormc/ddev-playwright-mcp) | Headless Playwright browser for browser automation and visual testing. | Auto-installed dependency |
 | [ddev-beads](https://github.com/trebormc/ddev-beads) | [Beads](https://github.com/steveyegge/beads) git-backed task tracker shared by all AI containers. | Auto-installed dependency |
 | [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync) | Auto-syncs AI agent repositories into a shared Docker volume. Provides agents and config. | Auto-installed dependency |
 | [ddev-ai-ssh](https://github.com/trebormc/ddev-ai-ssh) | SSH access to the web container. Generates per-project keys, installs sshd. | Auto-installed dependency |
-| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 15 rules, 38 skills for Drupal development. Synced automatically via ddev-agents-sync. | Agent configuration |
+| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 16 rules, 38 skills for Drupal development. Synced automatically via ddev-agents-sync. | Agent configuration |
 
 ## Disclaimer
 

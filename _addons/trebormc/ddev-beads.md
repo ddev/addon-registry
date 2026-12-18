@@ -6,13 +6,13 @@ user: "trebormc"
 repo: "ddev-beads"
 repo_id: 1191702569
 default_branch: "main"
-tag_name: "v1.0.61"
+tag_name: "v1.0.62"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-03-25"
-updated_at: "2026-11-07"
-workflow_status: "success"
+updated_at: "2026-12-17"
+workflow_status: "disabled"
 stars: 0
 ---
 
@@ -144,7 +144,7 @@ This add-on is part of [DDEV AI Workspace](https://github.com/trebormc/ddev-ai-w
 | [ddev-agents-sync](https://github.com/trebormc/ddev-agents-sync) | Auto-syncs AI agent repositories into a shared Docker volume. | Sibling dependency |
 | [ddev-ai-ssh](https://github.com/trebormc/ddev-ai-ssh) | SSH access to the web container for AI agents. | Sibling dependency |
 | [ddev-playwright-mcp](https://github.com/trebormc/ddev-playwright-mcp) | Headless Playwright browser for browser automation and visual testing. | Sibling dependency |
-| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 15 rules, 38 skills for Drupal development. Includes Beads workflow rule. | Uses Beads for task tracking |
+| [drupal-ai-agents](https://github.com/trebormc/drupal-ai-agents) | 11 agents, 16 rules, 38 skills for Drupal development. Includes Beads workflow rule. | Uses Beads for task tracking |
 
 ## Disclaimer
 
