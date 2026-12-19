@@ -6,12 +6,12 @@ user: "agence-adeliom"
 repo: "ddev-php-debugger"
 repo_id: 1181681880
 default_branch: "main"
-tag_name: "0.6.2"
+tag_name: "0.7.0"
 ddev_version_constraint: ">= v1.23.5"
 dependencies: []
 type: "contrib"
 created_at: "2026-03-14"
-updated_at: "2026-11-25"
+updated_at: "2026-12-18"
 workflow_status: "success"
 stars: 5
 ---

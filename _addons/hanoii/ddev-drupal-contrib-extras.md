@@ -6,12 +6,12 @@ user: "hanoii"
 repo: "ddev-drupal-contrib-extras"
 repo_id: 1281757856
 default_branch: "main"
-tag_name: "1.0.0"
+tag_name: "1.0.2"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: ["ddev/ddev-drupal-contrib"]
 type: "contrib"
 created_at: "2026-06-26"
-updated_at: "2026-06-27"
+updated_at: "2026-12-18"
 workflow_status: "disabled"
 stars: 0
 ---
@@ -34,7 +34,6 @@ It is meant as a lightweight bridge for practical patches, commands, and tweaks 
 On top of [ddev/ddev-drupal-contrib](https://github.com/ddev/ddev-drupal-contrib), this add-on currently provides:
 
 - Adds `ddev cspell`, which runs Drupal's cspell setup from the web container and supports Yarn PnP. See https://github.com/ddev/ddev-drupal-contrib/pull/55
-- Patches `phpcbf` behavior with https://github.com/ddev/ddev-drupal-contrib/pull/175, to ignore `.ddev` paths so code style fixes do not rewrite local DDEV config.
 
 ## Installation
 

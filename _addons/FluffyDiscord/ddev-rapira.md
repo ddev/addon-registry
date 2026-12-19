@@ -6,12 +6,12 @@ user: "FluffyDiscord"
 repo: "ddev-rapira"
 repo_id: 1359003196
 default_branch: "master"
-tag_name: "v0.2.1"
+tag_name: "v0.3.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-09-06"
-updated_at: "2026-11-04"
+updated_at: "2026-12-18"
 workflow_status: "success"
 stars: 0
 ---
@@ -30,7 +30,9 @@ Serve your PHP application with [Rapira](https://github.com/rapira-rs/rapira) in
 
 Rapira is a PHP application server written in Rust. In **classic** mode it runs your entry script per request, so it serves any framework unchanged; in **dispatcher** mode it keeps a booted application resident between requests.
 
-It [embeds `libphp.so`](https://rapira.rs/docs/intro/installation) rather than talking to a separate PHP process, so this add-on points it at the image's own PHP. Your project keeps the PHP version, extensions, ini values and `.ddev/php/*.ini` overrides it already had, and `ddev xdebug on`, `ddev xhprof on`, `ddev php`, `ddev composer` and the rest keep working.
+It [embeds `libphp.so`](https://rapira.rs/docs/intro/installation) rather than talking to a separate PHP process, and it needs a thread-safe build. The add-on compiles a thread-safe build of the image's own PHP version, with the same extensions, and points it at php-fpm's configuration. Your project keeps the PHP version, extensions, ini values and `.ddev/php/*.ini` overrides it already had, and `ddev xdebug on`, `ddev xhprof on`, `ddev php`, `ddev composer` and the rest keep working.
+
+The first start after installing compiles PHP, which takes several minutes. Later starts reuse the image Docker cached.
 
 ## Install
 
@@ -45,6 +47,7 @@ The `-f` matters if you commit `.ddev`: DDEV lists that path in the `.ddev/.giti
 ## Requirements
 
 - DDEV `v1.24.10`+
+- Rapira `v0.11.0`+
 - PHP **8.4** or **8.5** — Rapira publishes builds for those two only
 - Project type **`php`** or **`symfony`** (see [Known limitations](#known-limitations))
 - amd64 or arm64
@@ -85,7 +88,7 @@ A proxy cannot supply everything `fastcgi_params` did. What changes, measured:
 |---|---|---|
 | Rapira config file | `rapira.toml` in the project root, else classic mode on `<docroot>/index.php` | `ddev dotenv set .ddev/.env.web --rapira-config-file=rapira.dev.toml && ddev restart` |
 | Docroot (the override's nginx `root`) | your `ddev config --docroot`, set at install | Edit `root` in `.ddev/nginx_full/nginx-site.conf` and `ddev restart` |
-| Rapira version | `v0.9.2` | `ARG RAPIRA_VERSION` in `.ddev/web-build/Dockerfile.rapira` (a release tag from `v0.9.1` on, or `nightly`), then `ddev restart` |
+| Rapira version | `v0.11.0` | `ARG RAPIRA_VERSION` in `.ddev/web-build/Dockerfile.rapira` (a release tag from `v0.11.0` on, or `nightly`), then `ddev restart` |
 
 The add-on does **not** write or manage `rapira.toml` — it is yours, DDEV bind-mounts it, and it stays live. Copy [`example.rapira.toml`](https://github.com/FluffyDiscord/ddev-rapira/blob/master/./example.rapira.toml) to your project root to start from something.
 
@@ -101,7 +104,7 @@ mode = "classic"
 entrypoint = "public/index.php"
 ```
 
-**On `nightly`, pull a newer build** with `ddev utility rebuild` — DDEV caches the image, so `ddev restart` keeps the build you have.
+**On `nightly`, pull a newer build** with `ddev utility rebuild` — DDEV caches the image, so `ddev restart` keeps the build you have. A rebuild also compiles PHP again, so it takes several minutes.
 
 Edits to `.ddev/nginx_full/nginx-site.conf` are replaced on the next `ddev add-on get` (the old file is kept beside it as `nginx-site.conf.ddev-rapira-backup-<epoch>`). Put additive rules in `.ddev/nginx/*.conf`, which the override still includes.
 
@@ -127,8 +130,11 @@ The `git rm --cached` matters: a force-added file stays tracked, so without it t
 
 - **Project types `php` and `symfony` only.** DDEV renders a different nginx site config per project type; this add-on ships one, derived from the file those two share. Installing on `laravel`, `drupal*`, `magento*`, `typo3`, `shopware6` or `wordpress` would silently replace routing rules those types need, so the install refuses. Changing the project type *after* installing has the same effect without the refusal — `ddev add-on remove rapira` if you do.
 - **A container restarted outside `ddev` comes up without Rapira.** DDEV starts extra daemons from the host after the container boots, so a bare `docker restart` leaves nginx and php-fpm running and Rapira stopped; the container still reports healthy because the healthcheck probes php-fpm. Every PHP request 502s until `ddev start` or `ddev rapira-restart`.
-- **Rapira `v0.8.1` and older don't run under this add-on version.** Their `rapira serve` takes different arguments. Stay on add-on `v0.1.1` for them: `ddev add-on get FluffyDiscord/ddev-rapira --version v0.1.1`.
-- **Your config needs the current format.** The pool section is `[http.pool]`; a `[pool]` section is rejected and the daemon stops.
+- **Rapira `v0.9.2` and older don't run under this add-on version.** They need non-thread-safe PHP. Stay on add-on `v0.2.1` for them: `ddev add-on get FluffyDiscord/ddev-rapira --version v0.2.1`. Rapira `v0.8.1` and older take different `rapira serve` arguments and need add-on `v0.1.1`.
+- **Your config needs the current format.** The pool section is `[http.pool]` and its size key is `workers`; a `[pool]` section is rejected and the daemon stops. In an older config, rename `[supervisor]` to `[server]` and its `process_control_timeout_secs` to `stop_timeout_secs`.
+- **An extra `php<v>-*` extension package fails the image build.** The add-on compiles the extensions DDEV's web image ships, listed in [`rapira-build-php.sh`](https://github.com/FluffyDiscord/ddev-rapira/blob/master/./web-build/rapira-build-php.sh). A module php-fpm loads outside that set stops the build with a message naming it.
+- **Rapira calls `redis` unsafe with more than one worker.** The add-on loads it as php-fpm does. Keep `workers = 1` if your app uses it.
+- **`ddev blackfire` doesn't reach Rapira.** The thread-safe build has no Blackfire probe, so only php-fpm and the CLI are profiled. `ddev xdebug` and `ddev xhprof` reach Rapira.
 
 ## Resources
 
