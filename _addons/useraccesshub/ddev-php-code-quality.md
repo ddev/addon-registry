@@ -13,7 +13,7 @@ type: "contrib"
 created_at: "2026-04-23"
 updated_at: "2026-05-01"
 workflow_status: "unknown"
-stars: 1
+stars: 2
 ---
 
 # DDEV PHP Code Quality

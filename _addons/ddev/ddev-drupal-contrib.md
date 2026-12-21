@@ -6,7 +6,7 @@ user: "ddev"
 repo: "ddev-drupal-contrib"
 repo_id: 634259708
 default_branch: "main"
-tag_name: "1.2.2"
+tag_name: "1.2.3"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
