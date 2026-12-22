@@ -11,7 +11,7 @@ ddev_version_constraint: ">= v1.24.10"
 dependencies: ["Lullabot/ddev-gitleaks"]
 type: "contrib"
 created_at: "2026-01-11"
-updated_at: "2026-11-14"
+updated_at: "2026-12-21"
 workflow_status: "success"
 stars: 18
 ---
