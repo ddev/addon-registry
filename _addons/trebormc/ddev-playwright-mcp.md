@@ -11,7 +11,7 @@ ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-03-25"
-updated_at: "2026-12-17"
+updated_at: "2026-12-22"
 workflow_status: "disabled"
 stars: 0
 ---
@@ -90,11 +90,17 @@ ddev restart
 |----------|---------|-------------|
 | `PLAYWRIGHT_MCP_IMAGE` | `mcr.microsoft.com/playwright/mcp:latest` | Docker image to use |
 | `TZ` | `UTC` | Timezone |
+| `PLAYWRIGHT_MCP_BROWSER_CONTEXT` | `--shared-browser-context` | `--isolated` gives every MCP session its own in-memory browser context: needed when several agents browse at the same time, or they drive the same tab. Cookies then last only for the session |
 
 ## Tips
 
 - **Use HTTP** (not HTTPS) when navigating to your DDEV site from Playwright to avoid SSL certificate issues in local environments.
-- The MCP server runs in **shared browser context** mode. Cookies and sessions persist across requests.
+- By default the MCP server runs in **shared browser context** mode: cookies and sessions persist across requests, and every client drives the same tabs. For parallel agents, switch to isolated contexts:
+
+  ```bash
+  ddev dotenv set .ddev/.env.playwright-mcp --playwright-mcp-browser-context=--isolated
+  ddev restart
+  ```
 - Screenshots output directory: `/var/www/html/screenshots` (mapped to `./screenshots/` on host).
 
 ## Uninstallation

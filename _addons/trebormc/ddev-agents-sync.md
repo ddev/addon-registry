@@ -11,7 +11,7 @@ ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2026-03-25"
-updated_at: "2026-12-17"
+updated_at: "2026-12-22"
 workflow_status: "disabled"
 stars: 0
 ---
@@ -54,6 +54,23 @@ ddev restart
 ```
 
 OpenCode and Claude Code will automatically pick up the synced agents.
+
+### Installing from local checkouts
+
+To test local changes, install every add-on from its directory with `--skip-deps`,
+dependencies first:
+
+```bash
+for a in ddev-ai-ssh ddev-playwright-mcp ddev-beads ddev-agents-sync ddev-claude-code; do
+  ddev add-on get --skip-deps /path/to/$a
+done
+```
+
+Without `--skip-deps`, installing `ddev-claude-code`, `ddev-opencode` or `ddev-codex` from
+a directory replaces your local `ddev-agents-sync` with the GitHub release. DDEV matches
+dependencies by repository name: an add-on installed from a directory records its path,
+so `trebormc/ddev-agents-sync` counts as missing (`Installing missing dependency:
+trebormc/ddev-agents-sync`). Installing the local `ddev-agents-sync` first does not help.
 
 ## Prerequisites
 
@@ -364,6 +381,9 @@ ai-delegate --role delegate|review|visual --brief brief.md [--tier T] [--timeout
 - The `review` and `visual` roles are read-only: Claude Code loses its edit tools, and
   OpenCode gets the instruction.
 - A delegated session cannot delegate again.
+- `--timeout` (default 1800 s, or `AI_DELEGATE_TIMEOUT`) is enforced inside the target
+  container, so a run that times out stops there too instead of editing files after
+  `ai-delegate` has returned.
 - Exit codes:
 
   | Code | Meaning |
