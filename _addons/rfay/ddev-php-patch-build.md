@@ -6,12 +6,12 @@ user: "rfay"
 repo: "ddev-php-patch-build"
 repo_id: 692610647
 default_branch: "main"
-tag_name: "v0.6.0"
+tag_name: "v0.7.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "contrib"
 created_at: "2023-09-17"
-updated_at: "2026-11-30"
+updated_at: "2026-12-25"
 workflow_status: "success"
 stars: 1
 ---
@@ -29,7 +29,7 @@ stars: 1
 
 This **experimental** add-on tries to address that need, although there are a number of caveats:
 
-1. The build done using this process uses the technique from [static-php-cli](https://github.com/crazywhalecc/static-php-cli) and full details are available there. It builds PHP 8.1 and later, including PHP 8.6 pre-releases, see [Pre-release versions](#pre-release-versions). static-php-cli doesn't support PHP 7.x, and support for 8.0 and 8.1 is best-effort. The tests cover 8.1, 8.4, 8.5 and 8.6.
+1. The build done using this process uses the technique from [static-php-cli](https://github.com/crazywhalecc/static-php-cli) and full details are available there. It builds PHP 8.1 and later, including pre-releases, see [Pre-release versions](#pre-release-versions). static-php-cli doesn't support PHP 7.x, and support for 8.0 and 8.1 is best-effort. The tests cover 8.1, 8.4, 8.5 and 8.6.
 2. The build does not match the build done using the official DDEV php packages (which actually come from [deb.sury.org](https://deb.sury.org/).
 3. It does not provide Xdebug, so `ddev xdebug` doesn't work. `xhprof` isn't built by default, and `ddev xhprof` hasn't been tested with it. See [extension support](https://static-php.dev/en/guide/extension-notes.html).
 4. The resultant PHP binaries built here do not have the exact same extensions as the official DDEV PHP binaries, see [Extensions](#extensions).
@@ -85,18 +85,17 @@ These are not available:
 
 ## Pre-release versions
 
-You can build the current release candidate of a PHP version that isn't released yet, such as `8.6.0RC4`:
+You can build the current release candidate of a PHP version that isn't released yet, such as `8.7.0RC1`:
 
 ```bash
-ddev config --php-version=8.6
-ddev dotenv set .ddev/.env.php-patch-build --static-php-version=8.6.0RC4
+ddev dotenv set .ddev/.env.php-patch-build --static-php-version=8.7.0RC1
 ddev add-on get rfay/ddev-php-patch-build
 ddev restart
 ```
 
 Only the current pre-release listed on [php.net](https://www.php.net/pre-release-builds.php) can be downloaded, so update `--static-php-version` when a new one comes out.
 
-For PHP 8.6, APCu is built from an unreleased commit because the latest APCu release doesn't support PHP 8.6. If your DDEV version doesn't support `php_version: 8.6`, use `8.5`; it only affects which `php.ini` is used.
+Set `php_version` to the same minor version if your DDEV version supports it. Otherwise use the newest one it supports; it only affects which `php.ini` is used.
 
 ## Advanced Customization
 

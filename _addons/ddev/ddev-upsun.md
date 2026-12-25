@@ -11,7 +11,7 @@ ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2025-08-19"
-updated_at: "2026-11-24"
+updated_at: "2026-12-24"
 workflow_status: "success"
 stars: 4
 ---
@@ -100,7 +100,7 @@ Each test configuration includes coverage for **Redis**, **OpenSearch**, and **M
 
 ## Community feedback requested!
 
-**Your experience is important**: Please let us know about how it went for you here in the [issue queue](https://github.com/ddev/ddev-upsun/issues) or in any of the [DDEV support venues](https://ddev.readthedocs.io/en/stable/users/support/), especially [Discord](https://discord.gg/5wjP76mBJD).
+**Your experience is important**: Please let us know about how it went for you here in the [issue queue](https://github.com/ddev/ddev-upsun/issues) or in any of the [DDEV support venues](https://docs.ddev.com/en/stable/users/support/), especially [Discord](https://discord.gg/5wjP76mBJD).
 
 We're particularly interested in:
 
