@@ -6,8 +6,8 @@ user: "rfay"
 repo: "ddev-php-patch-build"
 repo_id: 692610647
 default_branch: "main"
-tag_name: "v0.7.0"
-ddev_version_constraint: ">= v1.24.10"
+tag_name: "v0.7.1"
+ddev_version_constraint: ">= v1.25.6"
 dependencies: []
 type: "contrib"
 created_at: "2023-09-17"
@@ -115,7 +115,7 @@ If you hit GitHub rate limits while downloading `static-php-cli` extensions, exp
 export DDEV_GITHUB_TOKEN=your_github_token
 ```
 
-DDEV passes `DDEV_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN` to the build as a secret, so the token isn't stored in the image. This requires DDEV newer than v1.25.4; older versions build without a token.
+DDEV passes `DDEV_GITHUB_TOKEN`, `GH_TOKEN`, or `GITHUB_TOKEN` to the build as a secret, so the token isn't stored in the image.
 
 | Variable                | Flag                      | Default                                                                                                                                                                                                                                                                  |
 |-------------------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

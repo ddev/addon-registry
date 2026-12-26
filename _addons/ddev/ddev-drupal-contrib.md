@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-drupal-contrib"
 repo_id: 634259708
 default_branch: "main"
-tag_name: "1.2.3"
+tag_name: "1.2.4"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2023-04-29"
-updated_at: "2026-12-24"
+updated_at: "2026-12-25"
 workflow_status: "success"
 stars: 146
 ---
@@ -79,7 +79,7 @@ This project provides the following DDEV container commands.
 - `ddev phpcs` Run [PHP_CodeSniffer](https://github.com/PHPCSStandards/PHP_CodeSniffer).
 - `ddev phpcbf` Fix phpcs findings.
 - `ddev phpstan`. Run [phpstan](https://phpstan.org) on project files. Without a PHPStan configuration in your project, the [GitLab Templates](https://git.drupalcode.org/project/gitlab_templates) default is used for the run and then removed. To customize it, commit a `phpstan.neon` or `phpstan.neon.dist`. A baseline created with `--generate-baseline` is kept.
-- `ddev eslint` Run [ESLint](https://github.com/eslint/eslint) on JavaScript files.
+- `ddev eslint` Run [ESLint](https://github.com/eslint/eslint) on JavaScript files. On Drupal 12 and later, ESLint uses core's flat config and no longer reads `.eslintignore`; pass paths to skip with `--ignore-pattern`, e.g. `ddev eslint --ignore-pattern "js/vendor/"`.
 - `ddev stylelint` Run [Stylelint](https://github.com/stylelint/stylelint) on CSS files.
 - `ddev core-version`. Update your codebase to a newer or older version of Drupal core. [More info](#changing-the-drupal-core-version).
 
