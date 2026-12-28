@@ -8,10 +8,10 @@ repo_id: 1003743764
 default_branch: "main"
 tag_name: "1.0.1"
 ddev_version_constraint: ">= v1.24.3"
-dependencies: ["redis"]
+dependencies: ["ddev/ddev-redis"]
 type: "contrib"
 created_at: "2025-06-17"
-updated_at: "2025-08-26"
+updated_at: "2026-12-27"
 workflow_status: "unknown"
 stars: 0
 ---
@@ -48,7 +48,7 @@ After installation, make sure to commit the `.ddev` directory to version control
 To change the Docker image:
 
 ```bash
-ddev dotenv set .ddev/.env.notification-server --notification-server-docker-image="ghcr.io/d34dman/notification-server:main"
+ddev dotenv set .ddev/.env.notification-server --notification-server-docker-image="ghcr.io/d34dman/notification-server:<tag>@sha256:<digest>"
 ddev add-on get d34dman/ddev-notification-server
 ddev restart
 ```
@@ -59,7 +59,21 @@ All customization options (use with caution):
 
 | Variable | Flag | Default |
 | -------- | ---- | ------- |
-| `NOTIFICATION_SERVER_DOCKER_IMAGE` | `--notification-server-docker-image` | `ghcr.io/d34dman/notification-server:main` |
+| `NOTIFICATION_SERVER_DOCKER_IMAGE` | `--notification-server-docker-image` | pinned by digest in `docker-compose.notification-server.yaml` |
+| `NOTIFICATION_SERVER_CORS_ORIGIN` | `--notification-server-cors-origin` | `*` (any website may connect) |
+
+## Security
+
+- The image is pinned by digest. Avoid moving tags such as `latest` or `main` when you override it.
+- The container has a read-only file system, no Linux capabilities, and no access to your project files or to DDEV's global cache.
+- To accept browser connections only from your site, list its origins, separated by commas:
+
+  ```bash
+  ddev dotenv set .ddev/.env.notification-server --notification-server-cors-origin="https://my-project.ddev.site"
+  ddev restart
+  ```
+
+- The HTTP API on port 3000 has no authentication. It is reachable from the project's containers and not published through the DDEV router. Do not expose it.
 
 ## Credits
 

@@ -6,12 +6,12 @@ user: "Lifnaio"
 repo: "ddev-lifna"
 repo_id: 1266494277
 default_branch: "main"
-tag_name: "v0.1.8"
+tag_name: "v0.1.10"
 ddev_version_constraint: ">= v1.24.0"
 dependencies: []
 type: "contrib"
 created_at: "2026-06-11"
-updated_at: "2026-12-12"
+updated_at: "2026-12-27"
 workflow_status: "success"
 stars: 0
 ---
@@ -59,17 +59,19 @@ ddev add-on get Lifnaio/ddev-lifna
 ddev restart
 ```
 
+If the project came from an older Lifna local dev kit, DDEV reports that it won't overwrite some files. Delete `.ddev/providers/lifna.yaml`, `.ddev/commands/host/lifna` and `.ddev/lifna/client.sh`, install the add-on again and reconnect the project.
+
 Check the installed version with `ddev add-on list --installed`.
 
 ## Connect A Project
 
-In Lifna, open the site, choose **Download for DDEV / local development**, then use the **DDEV access token** card. The direct URL is:
+In Lifna, open the site's **Settings**, choose **Export**, then open the **DDEV access token** card. The direct URL is:
 
 ```text
-https://app.lifna.io/sites/<site-slug>/export
+https://cloud.lifna.io/sites/<site-slug>/export
 ```
 
-Choose **Account-wide token** to reuse one token across every Lifna site you can access, or choose a specific environment for a narrower token. Select the allowed actions, click **Create DDEV token**, and copy the one-time token.
+Choose the environment, select the allowed actions, click **Create DDEV token**, and copy the one-time token.
 
 Then run:
 
@@ -103,7 +105,25 @@ ddev lifna open
 
 `ddev pull lifna` downloads the Lifna database and public files into the DDEV project.
 
-`ddev push lifna` uploads the local database and public files back to the scoped Lifna environment. Pushes to protected environments such as `main`, `live`, `prod`, or `production` require a typed confirmation.
+`ddev push lifna` sends the local database and public files to the connected Lifna environment. It replaces what is there. Lifna:
+
+1. takes a backup of the environment,
+2. checks the upload before it changes anything,
+3. imports it and checks that Drupal starts,
+4. puts the backup back if any of that fails.
+
+If the connection drops, run the command again. An upload of unchanged data carries on where it stopped.
+
+Lifna tells the add-on which environments are production, whatever they are called. Production refuses uploads until the site's owner allows them for an hour on the site's **Export** page. A push or a pause then does nothing until you name the environment:
+
+```bash
+ddev push lifna --environment=LIFNA_CONFIRM_PUSH=my-site/main
+ddev lifna pause my-site/main
+```
+
+A database pulled from production has personal data removed before it leaves Lifna: email addresses, passwords, sessions, logs and form submissions. Sign in to your local copy with `ddev drush uli`. Uploaded public files are copied as they are.
+
+Environments that don't run on a Lifna Pod, such as those on a self-hosted Lifna, use an older way of copying. There, a push takes no backup and a pulled database is **not** anonymised, so handle it as personal data.
 
 ## What Has Been Tested
 
@@ -114,7 +134,10 @@ Automated tests cover:
 - Scoped token storage without command-line token input.
 - Production base URL protection and explicit local development mode.
 - Token-safe diagnostics.
-- Protected environment push confirmation.
+- Production push and pause confirmation.
+- Pulled files landing in the project's files directory.
+- Failed, truncated and damaged downloads.
+- Uploads in parts, interrupted uploads, failed imports, and links that never see the Lifna token.
 - Files archive traversal protection before extraction.
 
 ## Limitations
@@ -125,11 +148,11 @@ Automated tests cover:
 
 ## Security Model
 
-The add-on uses a Lifna local access token created in the Lifna UI. Tokens can be account-wide or scoped to one site/environment, and always carry limited actions plus an expiry date. Lifna still checks your account permissions for the requested site on every API call.
+The add-on uses a Lifna local access token created in the Lifna UI. Each token is scoped to one site and environment, and always carries limited actions plus an expiry date. Lifna still checks your account permissions for the requested site on every API call.
 
 Tokens are read from the secure prompt during `ddev lifna connect` or from `LIFNA_TOKEN`. Do not pass tokens as command-line arguments and do not commit `.ddev/lifna/.env`.
 
-Production connections default to `https://app.lifna.io` unless explicit dev mode is enabled.
+Production connections default to `https://cloud.lifna.io` unless explicit dev mode is enabled.
 
 ## Testing
 

@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-adminer"
 repo_id: 468763817
 default_branch: "main"
-tag_name: "v1.4.1"
+tag_name: "v1.5.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2022-03-11"
-updated_at: "2026-12-24"
+updated_at: "2026-12-27"
 workflow_status: "success"
 stars: 19
 ---
@@ -60,6 +60,18 @@ ddev dotenv set .ddev/.env.adminer \
 
 Make sure the owner of the SQLite database file is the same as the user which adminer is running as.
 
+### Without `ddev-router`
+
+If `ddev-router` is in `omit_containers`, the add-on publishes Adminer on `http://127.0.0.1:9100`, so only your own machine can reach it.
+
+To reach it from other machines, or with a remote Docker host, let the project's ports listen on all interfaces. Everyone who can reach the port is logged in to the database, so do this only on a network you trust:
+
+```bash
+ddev config --bind-all-interfaces
+ddev add-on get ddev/ddev-adminer
+ddev restart
+```
+
 ## Advanced Customization
 
 To change the design:
@@ -97,7 +109,7 @@ All customization options (use with caution):
 | `ADMINER_DEFAULT_PASSWORD` | `--adminer-default-password` | `db` |
 | `ADMINER_DEFAULT_USERNAME` | `--adminer-default-username` | `db` |
 | `ADMINER_DESIGN` | `--adminer-design` | `` |
-| `ADMINER_DOCKER_IMAGE` | `--adminer-docker-image` | `adminer:6-standalone` |
+| `ADMINER_DOCKER_IMAGE` | `--adminer-docker-image` | `adminer:6.3.4-standalone` |
 | `ADMINER_PLUGINS` | `--adminer-plugins` | `tables-filter` |
 
 ## Credits
