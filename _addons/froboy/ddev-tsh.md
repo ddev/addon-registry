@@ -6,12 +6,12 @@ user: "froboy"
 repo: "ddev-tsh"
 repo_id: 1025009597
 default_branch: "main"
-tag_name: "v0.1.7"
+tag_name: "v0.1.9"
 ddev_version_constraint: ">= v1.24.3"
 dependencies: ["MurzNN/ddev-kubernetes"]
 type: "contrib"
 created_at: "2025-07-23"
-updated_at: "2026-08-21"
+updated_at: "2026-12-28"
 workflow_status: "disabled"
 stars: 0
 ---
@@ -71,6 +71,42 @@ As always, after install or modifying any config, run:
 | `ddev tsh-login --op [<env>]` | Same, but pulls password + TOTP from 1Password for unattended login.   |
 
 ## Advanced Customization
+
+### Teleport client version
+
+When the web image is built, the add-on asks your Teleport proxy (`TELEPORT_BASE` in `.ddev/.env.web`) for its version and installs the matching `tsh`. If no proxy is configured, it installs the latest GitHub release, which may not match your proxy.
+
+The version is only checked when the image is built, and `ddev tsh-login` warns you if the major versions no longer match. After your proxy is upgraded, rebuild the image:
+
+```shell
+ ddev utility rebuild
+```
+
+On older DDEV versions without that command, use `ddev debug rebuild`.
+
+If a proxy is configured but can't be reached, the build fails. To build without contacting the proxy, for example when you are not connected to a required VPN, set the version yourself:
+
+```shell
+ ddev dotenv set .ddev/.env.web --teleport-version=18.11.10
+ ddev restart
+```
+
+To go back to matching the proxy, remove `TELEPORT_VERSION` from `.ddev/.env.web` and rebuild the image as above. A `TELEPORT_VERSION` exported in your host shell takes precedence over the one in `.ddev/.env.web`.
+
+### SSH agent
+
+By default, this add-on sets `TELEPORT_ADD_KEYS_TO_AGENT=no`, so `tsh` does not load its keys into your SSH agent. Some agents, such as 1Password's, refuse new keys, which makes `tsh` fail with `failed to add one or more keys to the agent`. `tsh` still uses the keys in its own directory.
+
+If your workflow relies on Teleport keys being in the agent, set it back to `auto` (the `tsh` default) and restart:
+
+```shell
+ ddev dotenv set .ddev/.env.web --teleport-add-keys-to-agent=auto
+ ddev restart
+```
+
+If `TELEPORT_ADD_KEYS_TO_AGENT` is exported in your host shell when the project starts, that value replaces the `no` default. A value in `.ddev/.env.web` takes precedence over both. Setting it under `web_environment` in `.ddev/config.yaml` or `.ddev/config.local.yaml` has no effect, because this add-on's own entry replaces it.
+
+### Drush aliases
 
 If you are using drush aliases, you will want to set up a drush alias using `kubectl` to connect to your Teleport cluster. 
 
