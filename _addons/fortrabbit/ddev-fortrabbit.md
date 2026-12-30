@@ -11,7 +11,7 @@ ddev_version_constraint: ">= v1.25.2"
 dependencies: []
 type: "contrib"
 created_at: "2026-12-07"
-updated_at: "2026-12-07"
+updated_at: "2026-12-29"
 workflow_status: "success"
 stars: 1
 ---
@@ -86,4 +86,4 @@ To use another environment than the linked one, pass its ID: `ddev push fortrabb
 
 ## Credits
 
-Maintained by [fortrabbit](https://github.com/fortrabbit). The code, the tests and this README are written with [Claude Code](https://claude.com/claude-code). Nobody reviews the code by hand. Automated tests check every change against DDEV; before a release, we test pull and push by hand on a fortrabbit trial.
+Maintained by [fortrabbit](https://github.com/fortrabbit). The code, the tests and this README are written with [Claude Code](https://claude.com/claude-code). Agents on different models review the code, nobody reviews it by hand. Automated tests check every code change in DDEV with a fake `frbit`. Before a release that changes the code, pull and push run against a fortrabbit trial environment.

@@ -6,12 +6,12 @@ user: "Lifnaio"
 repo: "ddev-lifna"
 repo_id: 1266494277
 default_branch: "main"
-tag_name: "v0.1.10"
+tag_name: "v0.1.11"
 ddev_version_constraint: ">= v1.24.0"
 dependencies: []
 type: "contrib"
 created_at: "2026-06-11"
-updated_at: "2026-12-27"
+updated_at: "2026-12-29"
 workflow_status: "success"
 stars: 0
 ---
@@ -65,13 +65,13 @@ Check the installed version with `ddev add-on list --installed`.
 
 ## Connect A Project
 
-In Lifna, open the site's **Settings**, choose **Export**, then open the **DDEV access token** card. The direct URL is:
+In Lifna, open the site, choose **Export**, then **Work locally with DDEV**. The direct URL is:
 
 ```text
-https://cloud.lifna.io/sites/<site-slug>/export
+https://cloud.lifna.io/sites/<site-slug>/export?tab=ddev
 ```
 
-Choose the environment, select the allowed actions, click **Create DDEV token**, and copy the one-time token.
+Choose the environment, select the allowed actions, click **Create token**, and copy the one-time token.
 
 Then run:
 
