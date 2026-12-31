@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-typo3-solr"
 repo_id: 762432120
 default_branch: "main"
-tag_name: "1.4.0"
-ddev_version_constraint: ">= v1.24.10"
+tag_name: "1.5.0"
+ddev_version_constraint: ">= v1.25.4"
 dependencies: []
 type: "official"
 created_at: "2024-02-23"
-updated_at: "2026-12-24"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 13
 ---
@@ -120,10 +120,8 @@ Solr initializes its data directory at first boot in a mode-specific layout. Swi
 # Set the desired mode
 ddev dotenv set .ddev/.env.typo3-solr --solr-mode="solrcloud"
 
-ddev stop
-
 # Remove the Solr volume (required when switching modes)
-docker volume rm ddev-$(ddev status -j | docker run -i --rm ddev/ddev-utilities jq -r '.raw.name')_typo3-solr
+ddev utility delete-volume typo3-solr
 
 ddev restart
 ddev solrctl apply
@@ -150,11 +148,10 @@ ddev dotenv set .ddev/.env.typo3-solr --solr-base-image="solr:10"
 ddev add-on get ddev/ddev-typo3-solr
 
 # Remove old solr volume (required for downgrades)
-ddev stop
-docker volume rm ddev-$(ddev status -j | docker run -i --rm ddev/ddev-utilities jq -r '.raw.name')_typo3-solr
+ddev utility delete-volume typo3-solr
 
 # Rebuild solr image (required step)
-ddev debug rebuild -s typo3-solr
+ddev utility rebuild -s typo3-solr
 
 ddev restart
 

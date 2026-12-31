@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-redis"
 repo_id: 452397673
 default_branch: "main"
-tag_name: "v3.1.0"
-ddev_version_constraint: ">= v1.24.10"
+tag_name: "v3.2.0"
+ddev_version_constraint: ">= v1.25.4"
 dependencies: []
 type: "official"
 created_at: "2022-01-26"
-updated_at: "2026-12-24"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 38
 ---
@@ -115,8 +115,7 @@ ddev dotenv set .ddev/.env.redis --redis-optimized=true
 ddev add-on get ddev/ddev-redis
 
 # (optional) if you have an existing Redis volume, delete it to avoid problems with Redis:
-ddev stop
-docker volume rm ddev-$(ddev status -j | docker run -i --rm ddev/ddev-utilities jq -r '.raw.name')_redis
+ddev utility delete-volume redis
 
 ddev restart
 ```
@@ -130,8 +129,7 @@ ddev dotenv set .ddev/.env.redis --redis-docker-image=redis:7
 ddev add-on get ddev/ddev-redis
 
 # (optional) if you have an existing Redis volume, delete it to avoid problems with Redis:
-ddev stop
-docker volume rm ddev-$(ddev status -j | docker run -i --rm ddev/ddev-utilities jq -r '.raw.name')_redis
+ddev utility delete-volume redis
 
 ddev restart
 ```
@@ -148,7 +146,7 @@ All customization options (use with caution):
 
 ## Credits
 
-**Contributed by [@hussainweb](https://github.com/hussainweb) based on the original [ddev-contrib recipe](https://github.com/ddev/ddev-contrib/tree/master/docker-compose-services/redis) by [@gormus](https://github.com/gormus)**
+**Contributed by [@hussainweb](https://github.com/hussainweb) based on the original [ddev-contrib recipe](https://github.com/ddev/ddev-contrib) by [@gormus](https://github.com/gormus)**
 
 **Optimized config from `ddev/ddev-redis-7` contributed by [@seebeen](https://github.com/seebeen)**
 

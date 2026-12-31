@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-elasticsearch"
 repo_id: 470760591
 default_branch: "main"
-tag_name: "v1.0.0"
-ddev_version_constraint: ">= v1.24.10"
+tag_name: "v1.1.0"
+ddev_version_constraint: ">= v1.25.4"
 dependencies: []
 type: "official"
 created_at: "2022-03-16"
-updated_at: "2026-12-24"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 16
 ---
@@ -61,8 +61,8 @@ All Elasticsearch data is stored in a Docker volume, so if you're switching vers
 
 ```bash
 # remove old elasticsearch volume (if this is downgrade)
-ddev stop
-docker volume rm ddev-$(ddev status -j | docker run -i --rm ddev/ddev-utilities jq -r '.raw.name')_elasticsearch
+ddev utility delete-volume elasticsearch
+ddev restart
 ```
 
 ## Usage
@@ -74,14 +74,14 @@ To access the Elasticsearch container from within the web container, use the hos
 
 ### Advanced Customization
 
-Avoid modifying the provided `docker-compose.elasticsearch.yaml` file. Instead, create a `docker-compose.elasticsearch_extras.yaml` file for any customizations. For more information on defining additional services with Docker Compose, please refer to the [official DDEV documentation](https://ddev.readthedocs.io/en/stable/users/extend/custom-compose-files/).
+Avoid modifying the provided `docker-compose.elasticsearch.yaml` file. Instead, create a `docker-compose.elasticsearch_extras.yaml` file for any customizations. For more information on defining additional services with Docker Compose, please refer to the [official DDEV documentation](https://docs.ddev.com/en/stable/users/extend/custom-compose-files/).
 
 ### Minor Version Bump
 
 To change the minor version of Elasticsearch:
 
 ```bash
-ddev dotenv set .ddev/.env.elasticsearch --elasticsearch-docker-image=elasticsearch:9.0
+ddev dotenv set .ddev/.env.elasticsearch --elasticsearch-docker-image=elasticsearch:9.5.8
 ddev restart
 ```
 

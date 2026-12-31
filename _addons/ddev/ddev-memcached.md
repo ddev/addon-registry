@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-memcached"
 repo_id: 449470423
 default_branch: "main"
-tag_name: "v1.1.9"
+tag_name: "v1.1.10"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2022-01-18"
-updated_at: "2026-12-24"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 6
 ---

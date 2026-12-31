@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-opensearch"
 repo_id: 648147062
 default_branch: "main"
-tag_name: "2.2.2"
-ddev_version_constraint: ">= v1.24.10"
+tag_name: "2.3.0"
+ddev_version_constraint: ">= v1.25.4"
 dependencies: []
 type: "official"
 created_at: "2023-06-01"
-updated_at: "2026-12-24"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 9
 ---
@@ -62,8 +62,7 @@ To upgrade or downgrade:
 
 ```bash
 # remove old opensearch volume (if this is downgrade)
-ddev stop
-docker volume rm ddev-$(ddev status -j | docker run -i --rm ddev/ddev-utilities jq -r '.raw.name')_opensearch
+ddev utility delete-volume opensearch
 
 # set the desired versions for OpenSearch
 ddev dotenv set .ddev/.env.opensearch --opensearch-tag="2" --opensearch-dashboards-tag="2"
@@ -80,7 +79,7 @@ To change the installed plugins:
 ddev dotenv set .ddev/.env.opensearch --opensearch-plugins="analysis-icu analysis-phonetic"
 ddev add-on get ddev/ddev-opensearch
 # rebuild opensearch image
-ddev debug rebuild -s opensearch
+ddev utility rebuild -s opensearch
 ```
 
 Make sure to commit the `.ddev/.env.opensearch` file to version control.

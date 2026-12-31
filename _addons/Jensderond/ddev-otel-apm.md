@@ -6,12 +6,12 @@ user: "Jensderond"
 repo: "ddev-otel-apm"
 repo_id: 1516446801
 default_branch: "master"
-tag_name: "v1.1.0"
+tag_name: "v1.2.0"
 ddev_version_constraint: ">= v1.24.3"
 dependencies: []
 type: "contrib"
 created_at: "2026-12-29"
-updated_at: "2026-12-29"
+updated_at: "2026-12-30"
 workflow_status: "unknown"
 stars: 0
 ---
@@ -67,6 +67,7 @@ example with the checks to run first and what to commit.
 | `ddev apm off` | Stops tracing right away (php-fpm reload, no rebuild) and remembers it across restarts |
 | `ddev apm on` | Turns tracing back on |
 | `ddev apm insights on\|off` | Also records templates and file lookups. Right away, and remembered across restarts. See [Templates and file lookups](#templates-and-file-lookups) |
+| `ddev apm functions on\|off` | Also samples which PHP functions run. Right away, and remembered across restarts. It makes pages slower. See [Which PHP code uses the time](#which-php-code-uses-the-time) |
 | `ddev apm analyze [/path \| URL \| trace-id]` | Summarises one request: DB vs PHP time, N+1 candidates, repeated and slow queries, HTTP calls, errors. See below |
 | `ddev apm compare BEFORE AFTER` | Shows what changed between two analyses of a page. See below |
 
@@ -225,12 +226,12 @@ work too. The last column is the median difference between paired requests.
 
 ### Which PHP code uses the time
 
-Turn on inferred spans: the distro then samples the PHP call stack during each
-request and adds a span for every function it sees running.
+Turn on sampling: the distro then samples the PHP call stack every 10 ms during each
+request and adds a span for every function it sees running (inferred spans).
 
 ```bash
-ddev dotenv set .ddev/.env.web.otel-apm --otel-php-inferred-spans-enabled=true --otel-php-inferred-spans-sampling-interval=10ms
-ddev restart
+ddev apm functions on     # no restart needed, so the traces stay
+ddev apm functions off
 ```
 
 The PHP/other section then gets a list of those spans by self time (excerpt
@@ -248,12 +249,12 @@ from a Craft contact page):
   self time and a large total spends its time in what it renders.
 - **template:** compiled Twig classes are looked up in the compiled template
   files, which gives the template's name.
-- It is a sample. The default interval is 50 ms, which finds only a handful of
-  functions on a 300 ms page and is exact to about 50 ms. 10 ms gives a usable
-  list. A function shorter than the interval can be missed in one run and
-  show up in the next.
-- Sampling adds overhead, so turn it off again before you measure a change
-  (`--otel-php-inferred-spans-enabled=false`, then `ddev restart`).
+- It is a sample. A function shorter than the interval can be missed in one run and
+  show up in the next. For another interval, set
+  `--otel-php-inferred-spans-sampling-interval` with `ddev dotenv set` as under
+  [Configuration](#configuration) and run `ddev restart`. Below 10 ms parts of the
+  traces get lost, and 50 ms finds only a handful of functions on a 300 ms page.
+- Sampling adds overhead, so turn it off again before you measure a change.
 
 For exact numbers per function, profile the page with `ddev xhprof on`.
 
@@ -365,7 +366,6 @@ Change them with `ddev dotenv set`, for example:
 
 ```bash
 ddev dotenv set .ddev/.env.web.otel-apm --otel-service-name=my-shop
-ddev dotenv set .ddev/.env.web.otel-apm --otel-php-inferred-spans-enabled=true  # sampled PHP stack spans, see "Which PHP code uses the time"
 ddev dotenv set .ddev/.env.web.otel-apm --otel-php-transaction-url-groups='/product/*,/blog/*'
 ```
 
@@ -451,6 +451,7 @@ Tools can see what is on without running a command, in `.ddev/.env.web.otel-apm`
 | State | How to tell |
 |---|---|
 | Tracing on | `OTEL_PHP_ENABLED="true"` |
+| Sampling PHP functions | tracing is on, and `OTEL_PHP_INFERRED_SPANS_ENABLED="true"` |
 | Insights on | tracing is on, and `OTEL_PHP_USER_BOOTSTRAP_PHP_FILE="/mnt/ddev_config/otel-apm/insights.php"`. Missing or empty is off |
 
 `ddev apm` writes to this file only after the change has worked in the container, so it is

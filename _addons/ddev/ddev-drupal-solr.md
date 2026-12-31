@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-drupal-solr"
 repo_id: 447393726
 default_branch: "main"
-tag_name: "v1.3.2"
+tag_name: "v1.3.3"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2022-01-12"
-updated_at: "2026-12-26"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 13
 ---

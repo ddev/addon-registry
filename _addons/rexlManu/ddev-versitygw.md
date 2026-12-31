@@ -6,12 +6,12 @@ user: "rexlManu"
 repo: "ddev-versitygw"
 repo_id: 1219549366
 default_branch: "main"
-tag_name: "v0.2.0"
+tag_name: "v0.3.0"
 ddev_version_constraint: ">= v1.25.2"
 dependencies: []
 type: "contrib"
 created_at: "2026-04-24"
-updated_at: "2026-10-21"
+updated_at: "2026-12-30"
 workflow_status: "disabled"
 stars: 1
 ---

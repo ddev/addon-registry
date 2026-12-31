@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-varnish"
 repo_id: 475027974
 default_branch: "main"
-tag_name: "v1.1.0"
+tag_name: "v1.2.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2022-03-28"
-updated_at: "2026-12-24"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 11
 ---

@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-phpmyadmin"
 repo_id: 653879988
 default_branch: "main"
-tag_name: "v1.0.3"
+tag_name: "v1.1.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2023-06-15"
-updated_at: "2026-12-24"
+updated_at: "2026-12-30"
 workflow_status: "success"
 stars: 20
 ---
@@ -46,12 +46,24 @@ After installation, make sure to commit the `.ddev` directory to version control
 | `ddev describe` | View service status and used ports for phpMyAdmin |
 | `ddev logs -s phpmyadmin` | Check phpMyAdmin logs |
 
+## Without `ddev-router`
+
+If `ddev-router` is in `omit_containers`, the add-on publishes phpMyAdmin on `http://127.0.0.1:8036`, so only your own machine can reach it.
+
+To reach it from other machines, or with a remote Docker host, let the project's ports listen on all interfaces. phpMyAdmin logs in to the database as root by itself, so do this only on a network you trust:
+
+```bash
+ddev config --bind-all-interfaces
+ddev add-on get ddev/ddev-phpmyadmin
+ddev restart
+```
+
 ## Advanced Customization
 
 To change the Docker image:
 
 ```sh
-ddev dotenv set .ddev/.env.phpmyadmin --phpmyadmin-docker-image=phpmyadmin:5
+ddev dotenv set .ddev/.env.phpmyadmin --phpmyadmin-docker-image=phpmyadmin:5.2
 ddev add-on get ddev/ddev-phpmyadmin
 ddev restart
 ```
@@ -62,7 +74,7 @@ All customization options (use with caution):
 
 | Variable | Flag | Default |
 | -------- | ---- | ------- |
-| `PHPMYADMIN_DOCKER_IMAGE` | `--phpmyadmin-docker-image` | `phpmyadmin:5` |
+| `PHPMYADMIN_DOCKER_IMAGE` | `--phpmyadmin-docker-image` | `phpmyadmin:5.2` |
 
 ## Credits
 
