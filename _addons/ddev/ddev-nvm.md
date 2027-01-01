@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-nvm"
 repo_id: 1098933186
 default_branch: "main"
-tag_name: "v1.0.3"
+tag_name: "v1.0.4"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: []
 type: "official"
 created_at: "2025-11-18"
-updated_at: "2026-12-24"
+updated_at: "2026-12-31"
 workflow_status: "success"
 stars: 4
 ---
@@ -69,7 +69,7 @@ After installation, make sure to commit the `.ddev` directory to version control
 ddev add-on remove nvm
 ddev restart
 # Optionally remove cached nvm data
-ddev exec 'rm -rf /mnt/ddev-global-cache/nvm_dir/$HOSTNAME'
+ddev exec 'rm -rf /mnt/ddev-project-cache/nvm_dir /mnt/ddev-global-cache/nvm_dir/$HOSTNAME'
 ```
 
 After uninstallation, make sure to commit the `.ddev` directory to version control.

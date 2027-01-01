@@ -6,12 +6,12 @@ user: "ddev"
 repo: "ddev-redis-insight"
 repo_id: 1023853846
 default_branch: "main"
-tag_name: "v1.1.0"
-ddev_version_constraint: ">= v1.24.10"
+tag_name: "v1.1.1"
+ddev_version_constraint: ">= v1.25.4"
 dependencies: ["ddev/ddev-redis"]
 type: "official"
 created_at: "2025-07-21"
-updated_at: "2026-12-30"
+updated_at: "2026-12-31"
 workflow_status: "success"
 stars: 2
 ---

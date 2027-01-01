@@ -6,12 +6,12 @@ user: "JanoPL"
 repo: "ddev-kibana"
 repo_id: 530812551
 default_branch: "main"
-tag_name: "v2.1.1"
+tag_name: "v2.2.0"
 ddev_version_constraint: ">= v1.24.10"
 dependencies: ["ddev/ddev-elasticsearch"]
 type: "contrib"
 created_at: "2022-08-30"
-updated_at: "2026-12-05"
+updated_at: "2026-12-31"
 workflow_status: "success"
 stars: 1
 ---
@@ -38,13 +38,13 @@ ddev restart
 The Kibana image is large, so you can download it before the project starts:
 
 ```sh
-docker pull kibana:9.3.3
+docker pull kibana:9.6.0
 ```
 
 If you use a different [Kibana version](#kibana-version), pull the matching tag:
 
 ```sh
-docker pull kibana:8.10.2
+docker pull kibana:8.19.26
 ```
 
 Then start the project:
@@ -65,10 +65,10 @@ From within the containers, Kibana is reachable at hostname `kibana`, port `5601
 
 ### Kibana version
 
-The default version is `9.3.3`. To use another one, set `KIBANA_TAG_VERSION`:
+The default version is `9.6.0`. To use another one, set `KIBANA_TAG_VERSION`:
 
 ```sh
-ddev dotenv set .ddev/.env.kibana --kibana-tag-version=8.10.2
+ddev dotenv set .ddev/.env.kibana --kibana-tag-version=8.19.26
 ddev restart
 ```
 
@@ -86,7 +86,7 @@ For Elasticsearch 7, use `docker-compose.elasticsearch7.yaml` instead. This file
 To pick a specific Elasticsearch release:
 
 ```sh
-ddev dotenv set .ddev/.env.elasticsearch --elasticsearch-docker-image=elasticsearch:8.10.2
+ddev dotenv set .ddev/.env.elasticsearch --elasticsearch-docker-image=elasticsearch:8.19.26
 ddev restart
 ```
 
