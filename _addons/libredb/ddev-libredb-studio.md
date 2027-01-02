@@ -6,12 +6,12 @@ user: "libredb"
 repo: "ddev-libredb-studio"
 repo_id: 1372630375
 default_branch: "main"
-tag_name: "v0.1.0"
+tag_name: "v0.2.0"
 ddev_version_constraint: ">= v1.25.4"
 dependencies: []
 type: "contrib"
 created_at: "2026-09-16"
-updated_at: "2026-10-06"
+updated_at: "2027-01-01"
 workflow_status: "disabled"
 stars: 0
 ---
@@ -132,7 +132,7 @@ All customization options (use with caution):
 
 | Variable | Flag | Default |
 | -------- | ---- | ------- |
-| `LIBREDB_STUDIO_DOCKER_IMAGE` | `--libredb-studio-docker-image` | `ghcr.io/libredb/libredb-studio:0.18.0` |
+| `LIBREDB_STUDIO_DOCKER_IMAGE` | `--libredb-studio-docker-image` | `ghcr.io/libredb/libredb-studio:2.9.0` |
 | `LIBREDB_STUDIO_ADMIN_EMAIL` | `--libredb-studio-admin-email` | `admin@ddev.site` |
 | `LIBREDB_STUDIO_SEED_DB` | `--libredb-studio-seed-db` | `true` |
 | `LIBREDB_STUDIO_SEED_MONGO` | `--libredb-studio-seed-mongo` | `false` |

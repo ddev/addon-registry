@@ -11,7 +11,7 @@ ddev_version_constraint: ">= v1.23.5"
 dependencies: []
 type: "contrib"
 created_at: "2023-12-25"
-updated_at: "2026-12-22"
+updated_at: "2027-01-01"
 workflow_status: "success"
 stars: 16
 ---
@@ -38,6 +38,12 @@ installed locally for testing.
 In general, you do not have to deal with remote servers that might give you
 a hard time to connect to from your local ddev instance. These servers are
 mostly buried behind firewalls and other security mechanism.
+
+The add-on works with any DDEV project. If you want to connect Keycloak to
+TYPO3, see our
+[Keycloak integration for TYPO3](https://b13.com/typo3-expertise/integrations/keycloak?utm_source=readme&utm_medium=referral&utm_campaign=ddev-keycloak).
+Our [Single Sign-On extension](https://b13.com/products/single-sign-on-for-typo3?utm_source=readme&utm_medium=referral&utm_campaign=ddev-keycloak)
+connects TYPO3 to Keycloak via SAML 2.0.
 
 ## Installation
 
